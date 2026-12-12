@@ -279,6 +279,8 @@ class MDScene_Admin {
 		}
 		?>
 		<div class="wrap mdsc-settings">
+			<?php // WordPress moves admin notices to just after this marker; without it they land inside the header. ?>
+			<hr class="wp-header-end">
 			<header class="mdsc-settings-head">
 				<span class="mdsc-settings-logo" aria-hidden="true"></span>
 				<div>

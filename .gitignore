@@ -4,5 +4,3 @@ build/
 .DS_Store
 Thumbs.db
 *.log
-# Taken before the rename; remove this line once they are retaken.
-screenshots & logo/screenshots/*.png

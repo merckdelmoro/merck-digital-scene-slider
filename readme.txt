@@ -5,7 +5,7 @@ Tags: slider, carousel, hero, slideshow, elementor
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ All three print the slider the same way and load the same small player only on p
 * **Stage editing**: drag to move, resize from the corner handle, snap to a grid and to the centre and edges, nudge with the arrow keys, lock layers, and measure positions from any edge.
 * **Four screen sizes**: every position, size, font size and alignment can differ on desktop, laptop, tablet and phone; phones and tablets also turn sideways. Hide any layer on any screen size.
 * **Animations**: 14 entrance effects, 9 exit effects, 7 looping effects, up to 6 keyframe steps per layer, and a timeline where you drag bars to change timing.
-* **Highlighted words**: put `*asterisks*` around words to give them an accent colour, an underline, a box or a colour sweep.
+* **Highlighted words**: put `*asterisks*` around words to give them an accent colour, an underline, a box (with its own text colour) or a colour sweep.
 * **Backgrounds**: colour, gradient, image or muted looping video, with overlay, blur and Ken Burns zoom or pan, per slide or one background behind every slide.
 * **Slider types**: slider (one slide at a time, 7 transitions), carousel (several items side by side, per screen size) and hero scene (one slide, no navigation).
 * **Navigation**: arrows in three styles, dots, lines or numbers, thumbnails, a progress bar, swipe, keyboard, autoplay with pause on hover, and a pause button.
@@ -127,10 +127,18 @@ Merck Digital - Scene Slider is free. If it saves you time, you can [buy me a co
 
 == Changelog ==
 
+= 1.1.0 =
+* New: a text colour for highlighted words in the Box style.
+* Improved: dragging in the colour picker is smooth. The editor now updates only what changed instead of redrawing the whole slider.
+* Fixed: notices from WordPress and other plugins no longer appear inside the header of the Settings page.
+
 = 1.0.0 =
 * First release: visual builder with layers, groups, animations, keyframes and a timeline; slider, carousel and hero types; four screen sizes; block, shortcode and Elementor widget; templates; import and export.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a text colour for boxed words and makes choosing colours in the editor smooth. Existing sliders look the same.
 
 = 1.0.0 =
 First release.

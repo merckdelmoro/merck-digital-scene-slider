@@ -2,7 +2,7 @@
 // slide (background, timing, link) and the slider (type, size, autoplay, navigation, scroll
 // effects). Per-device values edit the screen size being previewed and show the inherited value as
 // a placeholder.
-import { createElement, useEffect, useState } from '@wordpress/element';
+import { createElement, useEffect, useRef, useState } from '@wordpress/element';
 import type { ReactNode } from 'react';
 import { __, _n, sprintf } from '@wordpress/i18n';
 import { ChevronDown, ChevronRight, Copy, Group as GroupIcon, ImagePlus, Laptop, Monitor, Pipette, Plus, RotateCcw, Search, Smartphone, Tablet, Trash2, Ungroup, X } from 'lucide-react';
@@ -79,11 +79,38 @@ const swatch = (value: string | undefined) => {
 };
 
 /**
+ * Holds back a fast stream of values (dragging in the browser's colour picker) to one per frame:
+ * `draft` is the newest value, for showing at once. Each value goes to the handler it was made for,
+ * and the last one is never lost, even when the field goes away first.
+ */
+function useFrameCommit<T>(onChange: (value: T) => void) {
+	const [draft, setDraft] = useState<T | undefined>(undefined);
+	const pending = useRef<(() => void) | null>(null);
+	const frame = useRef(0);
+	const flush = () => {
+		cancelAnimationFrame(frame.current);
+		frame.current = 0;
+		const run = pending.current;
+		pending.current = null;
+		run?.();
+	};
+	const push = (value: T) => {
+		setDraft(value);
+		pending.current = () => { onChange(value); setDraft(undefined); };
+		if (!frame.current) frame.current = requestAnimationFrame(flush);
+	};
+	useEffect(() => flush, []); // eslint-disable-line react-hooks/exhaustive-deps
+	return { draft, push };
+}
+
+/**
  * A colour: hex, the eyedropper (where the browser has one), the theme's palette (stored as
  * theme:<slug>, so it follows the theme), the slider's colours and a palette made from this one.
  */
-function ColorField({ value, onChange, doc }: { value: string | undefined; onChange: (value: string | undefined) => void; doc: SliderDocument }) {
+function ColorField({ value: stored, onChange, doc }: { value: string | undefined; onChange: (value: string | undefined) => void; doc: SliderDocument }) {
 	const [open, setOpen] = useState(false);
+	const { draft, push } = useFrameCommit<string | undefined>(onChange);
+	const value = draft ?? stored;
 	const isHex = Boolean(value && /^#[0-9a-fA-F]{6}$/.test(value));
 	const theme = value?.startsWith('theme:') ? env.colors.find((item) => item.slug === value.slice(6)) : undefined;
 	const Dropper = (window as unknown as { EyeDropper?: new () => EyeDropperApi }).EyeDropper;
@@ -93,7 +120,7 @@ function ColorField({ value, onChange, doc }: { value: string | undefined; onCha
 	return <div className="mdsc-color">
 		<div className="mdsc-color-row">
 			<span className={`mdsc-color-chip${value === 'transparent' ? ' is-clear' : ''}`} style={{ background: value === 'transparent' ? undefined : swatch(value) }}>
-				<input type="color" value={isHex ? value : '#000000'} onChange={(event) => onChange(event.target.value)} aria-label={__('Pick a colour', 'merck-digital-scene-slider')} />
+				<input type="color" value={isHex ? value : '#000000'} onChange={(event) => push(event.target.value)} aria-label={__('Pick a colour', 'merck-digital-scene-slider')} />
 			</span>
 			{theme
 				? <button type="button" className="mdsc-input mdsc-color-theme" onClick={() => setOpen(true)} title={value}>{theme.name}<small>{__('theme', 'merck-digital-scene-slider')}</small></button>
@@ -350,7 +377,8 @@ function LayerPanel({ doc, device, slide, layer, layerBox, change, onDuplicateLa
 		{(layer.type === 'heading' || layer.type === 'text') && <Group title={__('Highlighted words', 'merck-digital-scene-slider')}>
 			<p className="mdsc-help mdsc-note">{__('Words between *asterisks* stand out. Colour sweep turns the letters the highlight colour from left to right; underline and box draw in. All start after the layer appears.', 'merck-digital-scene-slider')}</p>
 			<Row label={__('Style', 'merck-digital-scene-slider')}><Select value={layer.highlight?.style ?? 'none'} onChange={(value) => set(['highlight', 'style'], value === 'none' ? undefined : value)} options={[{ value: 'none', label: __('Accent colour', 'merck-digital-scene-slider') }, { value: 'color', label: __('Colour', 'merck-digital-scene-slider') }, { value: 'underline', label: __('Underline', 'merck-digital-scene-slider') }, { value: 'sweep', label: __('Colour sweep (text)', 'merck-digital-scene-slider') }, { value: 'box', label: __('Box', 'merck-digital-scene-slider') }]} /></Row>
-			<Row label={__('Colour', 'merck-digital-scene-slider')}><ColorField doc={doc} value={layer.highlight?.color} onChange={(value) => set(['highlight', 'color'], value)} /></Row>
+			<Row label={layer.highlight?.style === 'box' ? __('Box colour', 'merck-digital-scene-slider') : __('Colour', 'merck-digital-scene-slider')}><ColorField doc={doc} value={layer.highlight?.color} onChange={(value) => set(['highlight', 'color'], value)} /></Row>
+			{layer.highlight?.style === 'box' && <Row label={__('Text colour', 'merck-digital-scene-slider')}><ColorField doc={doc} value={layer.highlight?.textColor} onChange={(value) => set(['highlight', 'textColor'], value)} /></Row>}
 		</Group>}
 
 		<Group title={__('Animation', 'merck-digital-scene-slider')}>

@@ -661,8 +661,9 @@ class MDScene_Schema {
 				),
 				'highlight' => self::obj(
 					array(
-						'style' => self::enum( array( 'none', 'underline', 'box', 'sweep', 'color' ), 'none' ),
-						'color' => $color,
+						'style'     => self::enum( array( 'none', 'underline', 'box', 'sweep', 'color' ), 'none' ),
+						'color'     => $color,
+						'textColor' => $color,
 					)
 				),
 				'action'    => self::obj(

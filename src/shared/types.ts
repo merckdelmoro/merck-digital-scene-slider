@@ -104,7 +104,7 @@ export type Layer = {
     loop?: { effect?: LoopEffect; duration?: number };
     steps?: KeyframeStep[];
   };
-  highlight?: { style?: 'none' | 'underline' | 'box' | 'sweep' | 'color'; color?: Color };
+  highlight?: { style?: 'none' | 'underline' | 'box' | 'sweep' | 'color'; color?: Color; /** The words on a box (dark when unset). */ textColor?: Color };
   action?: LayerAction;
 };
 

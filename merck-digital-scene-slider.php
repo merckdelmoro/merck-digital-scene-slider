@@ -3,7 +3,7 @@
  * Plugin Name:       Merck Digital - Scene Slider
  * Plugin URI:        https://wordpress.org/plugins/merck-digital-scene-slider/
  * Description:       A visual slider, carousel and hero builder with layers, keyframe animations, Ken Burns backgrounds and per-device layouts. Place sliders with the block, the shortcode or the Elementor widget.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            merckdelmoro
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MDSCENE_VERSION', '1.0.0' );
+define( 'MDSCENE_VERSION', '1.1.0' );
 define( 'MDSCENE_DB_VERSION', '1.0.0' );
 define( 'MDSCENE_FILE', __FILE__ );
 define( 'MDSCENE_DIR', plugin_dir_path( __FILE__ ) );

@@ -65,6 +65,24 @@ function h(tag: string, attrs: Attrs | null = null, children: Child[] = [], styl
   return el;
 }
 
+/** Whether two objects hold the same values (by identity), leaving out `keys`. */
+const sameExcept = <T extends object>(a: T, b: T, keys: (keyof T)[]) => a === b || (Object.keys({ ...a, ...b }) as (keyof T)[]).every((key) => keys.includes(key) || a[key] === b[key]);
+
+/**
+ * Makes `from` look like `to`, touching only what differs, so images stay decoded and running
+ * animations go on. A node whose children changed in number or kind is replaced.
+ */
+function morph(from: Node, to: Node) {
+  if (from instanceof Element && to instanceof Element && from.tagName === to.tagName && from.childNodes.length === to.childNodes.length) {
+    for (const { name } of Array.from(from.attributes)) if (!to.hasAttribute(name)) from.removeAttribute(name);
+    for (const { name, value } of Array.from(to.attributes)) if (from.getAttribute(name) !== value) from.setAttribute(name, value);
+    const next = Array.from(to.childNodes);
+    Array.from(from.childNodes).forEach((child, i) => morph(child, next[i]));
+  } else if (from instanceof Text && to instanceof Text) {
+    if (from.data !== to.data) from.data = to.data;
+  } else (from as ChildNode).replaceWith(to);
+}
+
 const SVG = 'http://www.w3.org/2000/svg';
 /** A 24 × 24 outline icon from the built-in set (icons.ts); unknown names draw nothing. */
 export function iconSvg(name: string | undefined, size = 24, label?: string): SVGSVGElement | null {
@@ -93,12 +111,13 @@ const pauseIcon = (paused: boolean) => { const svg = document.createElementNS(SV
 function highlightText(text: string, layer: Layer, delay: number): Node[] {
   const style = layer.highlight?.style && layer.highlight.style !== 'none' ? layer.highlight.style : 'color';
   const color = cssColor(layer.highlight?.color) ?? 'var(--mdsc-accent)';
+  const textColor = style === 'box' ? cssColor(layer.highlight?.textColor) : null;
   return text.split('\n').map((line, i) => {
     const row = h('span');
     if (i > 0) row.append(h('br'));
     for (const part of line.split(/(\*[^*\n]+\*)/).filter(Boolean)) {
       if (part.length > 2 && part.startsWith('*') && part.endsWith('*')) {
-        const mark = h('mark', { class: `mdsc-hl mdsc-hl-${style}` }, [part.slice(1, -1)], { '--mdsc-hl': color, '--mdsc-hl-delay': `${delay}ms` });
+        const mark = h('mark', { class: `mdsc-hl mdsc-hl-${style}` }, [part.slice(1, -1)], { '--mdsc-hl': color, '--mdsc-hl-delay': `${delay}ms`, ...(textColor ? { '--mdsc-hl-text': textColor } : {}) });
         row.append(mark);
       } else row.append(h('span', null, [part]));
     }
@@ -117,17 +136,18 @@ export class MDSceneSlider {
   /** The outermost element (the module, or its scroll-pinning wrapper). */
   readonly el: HTMLElement;
   private readonly root: HTMLElement;
-  private readonly doc: SliderDocument;
-  private readonly opts: RenderOptions;
+  private doc: SliderDocument;
+  private opts: RenderOptions;
   private readonly labels: Labels;
   private readonly abort = new AbortController();
   private readonly scope = `mdsc-i${(counter += 1).toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  private readonly slides: Slide[];
+  private slides: Slide[];
   private readonly kind: 'slider' | 'carousel' | 'hero';
   private readonly reduced: boolean;
   private readonly pinned: boolean;
   private readonly autoplay: boolean;
   private readonly scrollEffect: 'none' | 'parallax' | 'pin';
+  private styleEl: HTMLStyleElement | null = null;
   private slideEls: HTMLElement[] = [];
   private bulletsEl: HTMLElement | null = null;
   private bulletCount = -1;
@@ -186,6 +206,38 @@ export class MDSceneSlider {
     window.clearTimeout(this.transitionTimer);
     this.transitionFrames.forEach((frame) => cancelAnimationFrame(frame));
     this.el.remove();
+  }
+
+  /**
+   * Editing: shows a changed document without a rebuild, when only the selected slide's background
+   * and layers, or the module's colours, differ (dragging a layer or a colour sends many such
+   * changes a second). Returns false, with nothing touched, when the slider has to be built again.
+   */
+  patch(doc: SliderDocument, layerAttrs: RenderOptions['layerAttrs']): boolean {
+    const i = doc.slides.findIndex((slide) => slide.id === this.opts.selectedSlideId);
+    const before = this.slides[i];
+    const after = doc.slides[i];
+    const stage = this.slideEls[i]?.querySelector('.mdsc-stage');
+    const area = stage?.querySelector('.mdsc-layers');
+    if (!this.editing || !before || !stage || !area || !this.styleEl || doc.slides.length !== this.slides.length) return false;
+    if (doc.slides.some((slide, j) => j !== i && slide !== this.slides[j])) return false;
+    if (!sameExcept(this.doc.settings, doc.settings, ['accentColor', 'backgroundColor']) || !sameExcept(before, after, ['background', 'layers'])) return false;
+    if (this.thumbs.length && before.background !== after.background) return false;
+    // Same layers, in the same order and groups: nodes pair up one to one.
+    if (before.layers.length !== after.layers.length || before.layers.some((layer, j) => layer.id !== after.layers[j].id || layer.type !== after.layers[j].type || layer.group !== after.layers[j].group)) return false;
+    this.doc = doc;
+    this.slides = doc.slides;
+    this.opts = { ...this.opts, layerAttrs };
+    const css = buildSliderCss(doc, this.scope, { editing: true });
+    if (this.styleEl.textContent !== css) this.styleEl.textContent = css;
+    const next = this.slide(after, i);
+    const bg = stage.querySelector(':scope > .mdsc-bg');
+    const nextBg = next.querySelector('.mdsc-stage > .mdsc-bg');
+    if (bg && nextBg) morph(bg, nextBg); else { bg?.remove(); if (nextBg) stage.prepend(nextBg); }
+    // Layer by layer: the editor keeps its overlay in the area, after the layers.
+    Array.from(next.querySelector('.mdsc-layers')!.children).forEach((layer, j) => morph(area.children[j], layer));
+    this.update();
+    return true;
   }
 
   // ---- Derived values ----
@@ -257,6 +309,7 @@ export class MDSceneSlider {
     const style = document.createElement('style');
     style.textContent = buildSliderCss(this.doc, this.scope, { editing });
     root.append(style);
+    this.styleEl = style;
 
     const frame = h('div', { class: 'mdsc-frame' });
     const globalBg = () => (s.background ? this.background({ ...s.background, kenBurns: 'none' }, true, 0, 'mdsc-bg mdsc-global-bg') : null);
@@ -374,11 +427,11 @@ export class MDSceneSlider {
       if (!href) return h('span', { class: className }, children, style);
       const external = !href.startsWith('/') && !href.startsWith('#');
       const a = h('a', { class: className, href, 'aria-label': label ?? null, ...(action.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : external ? { rel: 'noopener' } : {}) }, children, style);
-      if (this.editing) a.addEventListener('click', (event) => event.preventDefault(), { signal: this.abort.signal });
+      if (this.editing) a.addEventListener('click', (event) => event.preventDefault());
       return a;
     }
     const button = h('button', { type: 'button', class: `${className} mdsc-clickable`, 'aria-label': label ?? null }, children, style);
-    button.addEventListener('click', () => { if (action.kind === 'next') this.next(); else if (action.kind === 'prev') this.prev(); else this.goTo(action.slide ?? 0); }, { signal: this.abort.signal });
+    if (!this.editing) button.addEventListener('click', () => { if (action.kind === 'next') this.next(); else if (action.kind === 'prev') this.prev(); else this.goTo(action.slide ?? 0); }, { signal: this.abort.signal });
     return button;
   }
 

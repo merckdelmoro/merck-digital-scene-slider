@@ -114,24 +114,33 @@ export function Editor({ sliderId, onExit }: { sliderId: number; onExit: () => v
 // ---------------------------------------------------------------------------------------------
 
 /**
- * The player on the editor canvas. It is rebuilt whenever what it shows changes; `onArea` gets the
- * selected slide's layer area, where the editor draws its overlay (grid, guides, resize handle).
+ * The player on the editor canvas. A change to the selected slide's look is patched in (so dragging
+ * a layer or a colour stays smooth); anything else rebuilds it. `onArea` gets the selected slide's
+ * layer area, where the editor draws its overlay (grid, guides, resize handle).
  */
 function Stage({ doc, slideId, playing, replay, layerAttrs, preview, label, onArea }: { doc: SliderDocument; slideId: string; playing: boolean; replay: number; layerAttrs: NonNullable<RenderOptions['layerAttrs']>; preview: boolean; label: string; onArea: (area: HTMLElement | null) => void }) {
 	const host = useRef<HTMLDivElement>(null);
+	const slider = useRef<MDSceneSlider | null>(null);
+	const view = useRef<unknown[]>([]);
 	useLayoutEffect(() => {
 		const el = host.current;
 		if (!el) return;
-		let slider: MDSceneSlider | null = null;
+		const nextView = [slideId, playing, replay, preview, label];
+		const sameView = nextView.every((value, i) => value === view.current[i]);
+		view.current = nextView;
 		try {
-			slider = new MDSceneSlider(el, doc, preview ? { label, labels: env.labels } : { editing: true, selectedSlideId: slideId, playing, layerAttrs, label, labels: env.labels });
+			if (!sameView || preview || !slider.current?.patch(doc, layerAttrs)) {
+				slider.current?.destroy();
+				slider.current = null;
+				slider.current = new MDSceneSlider(el, doc, preview ? { label, labels: env.labels } : { editing: true, selectedSlideId: slideId, playing, layerAttrs, label, labels: env.labels });
+			}
 		} catch (err) {
 			// eslint-disable-next-line no-console
 			console.error('Scene Slider: could not draw the slider', err);
 		}
 		onArea(preview ? null : el.querySelector<HTMLElement>(`[data-mdsc-area="${CSS.escape(slideId)}"]`));
-		return () => slider?.destroy();
 	}, [doc, slideId, playing, replay, layerAttrs, preview, label, onArea]);
+	useLayoutEffect(() => () => { slider.current?.destroy(); slider.current = null; }, []);
 	return <div ref={host} className="mdsc-ed-host" />;
 }
 
