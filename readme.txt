@@ -110,12 +110,6 @@ Yes. `mdscene_slider_document` filters the published document (an object) and `m
 9. On the site: a full-screen slider.
 10. Settings: how the player loads, and what happens on uninstall.
 
-== Source code ==
-
-The uncompiled TypeScript, React and CSS sources and the build tools are public at [github.com/merckdelmoro/merck-digital-scene-slider](https://github.com/merckdelmoro/merck-digital-scene-slider).
-
-To rebuild the files in `build/`, run `npm install`, then `npm run build` (Node.js 22.22.2 or newer).
-
 == Credits ==
 
 * Interface and content icons: [Lucide](https://lucide.dev), ISC License, Copyright (c) Lucide Contributors.

@@ -35,7 +35,7 @@ The JavaScript and CSS in `build/` are compiled from the TypeScript and CSS in `
 * `src/admin/index.tsx`: the slider builder in the admin.
 * `src/block/index.tsx`: the Merck Digital - Scene Slider block.
 
-The build is **not minified** (`optimization.minimize: false` in `webpack.config.js`, and `postcss.config.js` leaves out cssnano). The zip ships without `src/`; `readme.txt` links to the public repository (https://github.com/merckdelmoro/merck-digital-scene-slider) instead, as WordPress.org requires. Keep that repository public and push the sources for every release. `build/` stays human-readable to make reviews easier.
+The build is **not minified** (`optimization.minimize: false` in `webpack.config.js`, and `postcss.config.js` leaves out cssnano). The zip ships without `src/`, and `readme.txt` does not link to the repository (owner's decision). The WordPress.org review asked for public access to the sources, so expect that question again. `build/` stays human-readable to make reviews easier.
 
 ## What goes into the plugin zip
 
