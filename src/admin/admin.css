@@ -469,7 +469,7 @@ body.mdsc-editing-screen #screen-meta-links { display: none !important; }
 .mdsc-ed-layer-row:hover .mdsc-ed-row-actions, .mdsc-ed-layer-row.is-selected .mdsc-ed-row-actions, .mdsc-ed-layer-row:focus-within .mdsc-ed-row-actions { opacity: 1; }
 
 .mdsc-ed-layers { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.mdsc-ed-layers .mdsc-search { margin: 10px 10px 2px; width: auto; }
+.mdsc-admin .mdsc-ed-layers .mdsc-search { margin: 10px 10px 2px; width: auto; }
 .mdsc-ed-group-btn { margin-left: auto; }
 .mdsc-ed-layer-row { display: flex; align-items: center; margin: 0 0 1px; border-radius: 7px; transition: background 0.12s; }
 .mdsc-ed-layer-row:hover { background: var(--mdsc-soft); }
