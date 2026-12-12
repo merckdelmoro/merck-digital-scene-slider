@@ -1,0 +1,28 @@
+/* Merck Digital - Scene Slider block: editor-only styles (the player's own styles load as the block's style). */
+
+.mdsc-block { position: relative; }
+
+.mdsc-block .mdsc-block-placeholder .components-placeholder__fieldset { flex-direction: column; align-items: flex-start; gap: 12px; }
+.mdsc-block .mdsc-block-placeholder .components-placeholder__icon,
+.mdsc-block .components-placeholder__label svg { fill: #6d4aff; }
+.mdsc-block .mdsc-block-pick { width: 100%; max-width: 420px; }
+.mdsc-block .mdsc-block-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mdsc-block .mdsc-block-manual { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px; }
+.mdsc-block .mdsc-block-empty { margin: 0; color: #757575; }
+
+.mdsc-block .mdsc-block-loading { display: grid; place-items: center; min-height: 200px; border-radius: 4px; background: #f6f5fa; }
+
+.mdsc-block .mdsc-block-frame { position: relative; }
+.mdsc-block .mdsc-block-preview { pointer-events: none; }
+.mdsc-block .mdsc-block-preview .mdsc-layer { cursor: default; }
+.mdsc-block .mdsc-block-badge {
+	position: absolute; top: 12px; left: 12px; z-index: 20;
+	padding: 4px 10px; border-radius: 999px;
+	background: rgba(20, 18, 31, 0.78); color: #fff;
+	font: 600 11px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	backdrop-filter: blur(4px);
+}
+
+.mdsc-block-shortcode { margin: 12px 0 0; color: #757575; font-size: 12px; }
+.mdsc-block-shortcode code { font-size: 11px; }
+.mdsc-block-links { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }

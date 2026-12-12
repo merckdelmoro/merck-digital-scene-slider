@@ -1,0 +1,597 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Featured categories",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "carousel",
+      "layout": "boxed",
+      "maxWidth": 1240,
+      "height": {
+        "desktop": 340,
+        "mobile": 320
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 4000,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "slide",
+      "transitionSpeed": 600,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 14
+      },
+      "arrows": true,
+      "arrowStyle": "round",
+      "bullets": "dots",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "backgroundColor": "transparent",
+      "accentColor": "#8f7cff",
+      "borderRadius": 16,
+      "shadow": "none"
+    },
+    "slides": [
+      {
+        "id": "sl6oq9uj784qhb",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#2a2155",
+            "to": "#0f0e18",
+            "angle": 160
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyiwsmtbtl4qhb",
+            "type": "icon",
+            "label": "Launch faster",
+            "icon": "rocket",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "lyij4qlse54qhb",
+            "type": "heading",
+            "text": "Launch faster",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 46
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 26,
+                "mobile": 24
+              },
+              "fontWeight": "700",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lympk62mru4qhb",
+            "type": "text",
+            "text": "Start from a template and publish in minutes.",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 64
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "lineHeight": 1.5,
+              "color": "#cfcfdc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sleu7u9j9c4qhb",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#16263a",
+            "to": "#0f0e18",
+            "angle": 160
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lycrchtfa64qhb",
+            "type": "icon",
+            "label": "Secure by design",
+            "icon": "shield",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "lyt9ncgrb64qhb",
+            "type": "heading",
+            "text": "Secure by design",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 46
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 26,
+                "mobile": 24
+              },
+              "fontWeight": "700",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lybs0rf3o14qhb",
+            "type": "text",
+            "text": "Every slider is checked before it is saved.",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 64
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "lineHeight": 1.5,
+              "color": "#cfcfdc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "slnxdiphkg4qhb",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#3a1f3f",
+            "to": "#0f0e18",
+            "angle": 160
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyglhb68f14qhb",
+            "type": "icon",
+            "label": "Lightning quick",
+            "icon": "zap",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "lycnf8my264qhb",
+            "type": "heading",
+            "text": "Lightning quick",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 46
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 26,
+                "mobile": 24
+              },
+              "fontWeight": "700",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lymkgzgl7e4qhb",
+            "type": "text",
+            "text": "A tiny player and no layout shift.",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 64
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "lineHeight": 1.5,
+              "color": "#cfcfdc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "slvjq0ck1t4qhb",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#1c2a30",
+            "to": "#0f0e18",
+            "angle": 160
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyrae7b9454qhb",
+            "type": "icon",
+            "label": "Translation ready",
+            "icon": "globe",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "lyjexntuxf4qhb",
+            "type": "heading",
+            "text": "Translation ready",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 46
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 26,
+                "mobile": 24
+              },
+              "fontWeight": "700",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lybalnekty4qhb",
+            "type": "text",
+            "text": "Every label of the player can be translated.",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 64
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "lineHeight": 1.5,
+              "color": "#cfcfdc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sln6fy4ryn4qhb",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#33280f",
+            "to": "#0f0e18",
+            "angle": 160
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyppupgkbb4qhb",
+            "type": "icon",
+            "label": "Accessible",
+            "icon": "award",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 12
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "ly3saki65r4qhb",
+            "type": "heading",
+            "text": "Accessible",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 46
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 26,
+                "mobile": 24
+              },
+              "fontWeight": "700",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "ly36jiufkr4qhb",
+            "type": "text",
+            "text": "Keyboard, screen readers and reduced motion.",
+            "position": {
+              "desktop": {
+                "x": 10,
+                "y": 64
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 80
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "lineHeight": 1.5,
+              "color": "#cfcfdc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 700,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Product launch scene",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "hero",
+      "layout": "fullWidth",
+      "maxWidth": 1240,
+      "height": {
+        "desktop": 620,
+        "tablet": 540,
+        "mobile": 600
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 6000,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "slide",
+      "transitionSpeed": 800,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 12
+      },
+      "arrows": true,
+      "arrowStyle": "round",
+      "bullets": "dots",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "accentColor": "#8f7cff",
+      "borderRadius": 0,
+      "shadow": "none"
+    },
+    "slides": [
+      {
+        "id": "sl2ff7rbio5da6",
+        "hidden": false,
+        "background": {
+          "kind": "image",
+          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "imageAlt": "",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "zoomIn",
+          "overlayColor": "#000000",
+          "overlayOpacity": 0.2,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyxk33jbvg5da6",
+            "type": "text",
+            "label": "Eyebrow",
+            "text": "New season",
+            "position": {
+              "desktop": {
+                "x": 8,
+                "y": 26
+              },
+              "mobile": {
+                "x": 6,
+                "y": 18
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 13
+              },
+              "letterSpacing": 4,
+              "fontWeight": "600",
+              "textTransform": "uppercase",
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideRight",
+                "delay": 100,
+                "duration": 700,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "ly7utz866i5da6",
+            "type": "heading",
+            "label": "Headline",
+            "text": "Stand out from the *crowd.*",
+            "level": 2,
+            "position": {
+              "desktop": {
+                "x": 8,
+                "y": 32
+              },
+              "mobile": {
+                "x": 6,
+                "y": 24
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 52
+              },
+              "tablet": {
+                "w": 64
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 60,
+                "laptop": 52,
+                "tablet": 44,
+                "mobile": 32
+              },
+              "lineHeight": 1.05,
+              "fontWeight": "700",
+              "fontFamily": "display",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskUp",
+                "delay": 250,
+                "duration": 1000,
+                "easing": "expoOut"
+              }
+            },
+            "highlight": {
+              "style": "sweep",
+              "color": "#8f7cff"
+            }
+          },
+          {
+            "id": "ly9396cndt5da6",
+            "type": "text",
+            "label": "Text",
+            "text": "A bold first impression for the people who matter most.",
+            "position": {
+              "desktop": {
+                "x": 8,
+                "y": 58
+              },
+              "mobile": {
+                "x": 6,
+                "y": 56
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 40
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 18,
+                "mobile": 15
+              },
+              "lineHeight": 1.55,
+              "color": "#d4d4dc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 700,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "ly1n3bwrhi5da6",
+            "type": "button",
+            "label": "Button",
+            "text": "Explore now",
+            "position": {
+              "desktop": {
+                "x": 8,
+                "y": 74
+              },
+              "mobile": {
+                "x": 6,
+                "y": 78
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "#8f7cff",
+              "borderRadius": 999,
+              "paddingX": 30,
+              "paddingY": 15,
+              "shadow": "glow"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 1000,
+                "duration": 600,
+                "easing": "backOut"
+              },
+              "loop": {
+                "effect": "pulse",
+                "duration": 2400
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          },
+          {
+            "id": "lysnzy0l6g5da6",
+            "type": "image",
+            "label": "Orb",
+            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "alt": "",
+            "position": {
+              "desktop": {
+                "x": 62,
+                "y": 12
+              },
+              "tablet": {
+                "x": 58,
+                "y": 18
+              },
+              "mobile": {
+                "x": 50,
+                "y": 4
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 30,
+                "h": 76
+              },
+              "mobile": {
+                "w": 44,
+                "h": 30
+              }
+            },
+            "visibility": {
+              "desktop": true,
+              "laptop": true,
+              "tablet": true,
+              "mobile": false
+            },
+            "style": {
+              "objectFit": "contain"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideLeft",
+                "delay": 400,
+                "duration": 1200,
+                "easing": "expoOut"
+              },
+              "loop": {
+                "effect": "float",
+                "duration": 4000
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

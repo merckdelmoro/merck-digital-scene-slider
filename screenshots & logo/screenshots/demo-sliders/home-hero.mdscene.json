@@ -1,0 +1,1450 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Home hero",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "slider",
+      "layout": "fullWidth",
+      "maxWidth": 1240,
+      "height": {
+        "desktop": 680,
+        "laptop": 620,
+        "tablet": 360,
+        "mobile": 740
+      },
+      "contentWidth": 1200,
+      "contentPadding": {
+        "desktop": 48,
+        "tablet": 32,
+        "mobile": 20
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 8000,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "fade",
+      "transitionSpeed": 1000,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 12
+      },
+      "arrows": false,
+      "arrowStyle": "round",
+      "bullets": "lines",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "backgroundColor": "#0b0b16",
+      "accentColor": "#8f7cff",
+      "borderRadius": 0,
+      "shadow": "none"
+    },
+    "slides": [
+      {
+        "id": "slltndr2qi489q",
+        "label": "Introducing Scene Slider",
+        "hidden": false,
+        "background": {
+          "kind": "image",
+          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "imageAlt": "",
+          "fit": "cover",
+          "position": "right",
+          "kenBurns": "zoomIn",
+          "overlayColor": "#05050a",
+          "overlayOpacity": 0.25,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyvp1s9nvt489q",
+            "type": "shape",
+            "label": "Glow",
+            "shape": "circle",
+            "position": {
+              "desktop": {
+                "x": 61,
+                "y": 62
+              },
+              "tablet": {
+                "x": 60,
+                "y": 68
+              },
+              "mobile": {
+                "x": 20,
+                "y": 26
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 22
+              },
+              "tablet": {
+                "w": 36,
+                "h": 22
+              },
+              "mobile": {
+                "w": 60,
+                "h": 10
+              }
+            },
+            "style": {
+              "backgroundColor": "#8f7cff",
+              "opacity": 0.45,
+              "blur": 30
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 200,
+                "duration": 2000,
+                "easing": "easeOut"
+              },
+              "loop": {
+                "effect": "pulse",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "lyi6wunegz489q",
+            "type": "image",
+            "label": "Orb",
+            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "alt": "",
+            "position": {
+              "desktop": {
+                "x": 62,
+                "y": 12
+              },
+              "tablet": {
+                "x": 58,
+                "y": 10
+              },
+              "mobile": {
+                "x": 25,
+                "y": 3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 74
+              },
+              "tablet": {
+                "w": 40,
+                "h": 80
+              },
+              "mobile": {
+                "w": 50,
+                "h": 34
+              }
+            },
+            "style": {
+              "objectFit": "contain"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 300,
+                "duration": 1600,
+                "easing": "expoOut"
+              },
+              "loop": {
+                "effect": "float",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "lytkeyq0ea489q",
+            "type": "shape",
+            "label": "Eyebrow line",
+            "shape": "line",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 25.5
+              },
+              "tablet": {
+                "x": 0,
+                "y": 11.9
+              },
+              "mobile": {
+                "x": 0,
+                "y": 42.3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 2.8
+              },
+              "laptop": {
+                "w": 3.3
+              },
+              "tablet": {
+                "w": 4.6
+              },
+              "mobile": {
+                "w": 9
+              }
+            },
+            "style": {
+              "backgroundColor": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskLeft",
+                "delay": 380,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "ly1fyot4db489q",
+            "type": "text",
+            "label": "Eyebrow",
+            "text": "Introducing Scene Slider",
+            "position": {
+              "desktop": {
+                "x": 4.2,
+                "y": 24
+              },
+              "laptop": {
+                "x": 4.8,
+                "y": 24
+              },
+              "tablet": {
+                "x": 6.6,
+                "y": 10
+              },
+              "mobile": {
+                "x": 12,
+                "y": 41
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 44
+              },
+              "tablet": {
+                "w": 60
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 13,
+                "tablet": 11
+              },
+              "letterSpacing": 4,
+              "fontWeight": "600",
+              "textTransform": "uppercase",
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "ly5f1qcrgn489q",
+            "type": "heading",
+            "label": "Headline",
+            "text": "Make every page\nfeel *alive.*",
+            "level": 1,
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 30
+              },
+              "tablet": {
+                "x": 0,
+                "y": 15
+              },
+              "mobile": {
+                "x": 0,
+                "y": 45
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 56
+              },
+              "tablet": {
+                "w": 58
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 68,
+                "laptop": 58,
+                "tablet": 38,
+                "mobile": 36
+              },
+              "lineHeight": 1.05,
+              "fontWeight": "700",
+              "fontFamily": "display",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskUp",
+                "delay": 330,
+                "duration": 1350,
+                "easing": "expoOut"
+              }
+            },
+            "highlight": {
+              "style": "sweep",
+              "color": "#8f7cff"
+            }
+          },
+          {
+            "id": "lyujmh1kfy489q",
+            "type": "text",
+            "label": "Text",
+            "text": "Layered scenes, cinematic motion and pixel-perfect\nlayouts on every screen size.",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 56
+              },
+              "tablet": {
+                "x": 0,
+                "y": 41
+              },
+              "mobile": {
+                "x": 0,
+                "y": 60
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 46
+              },
+              "tablet": {
+                "w": 56
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 14,
+                "mobile": 15
+              },
+              "lineHeight": 1.75,
+              "color": "#cfcde0"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 600,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lywgjx6p9f489q",
+            "type": "button",
+            "label": "Primary button",
+            "text": "Get started",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 58.5
+              },
+              "mobile": {
+                "x": 0,
+                "y": 75
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "#8f7cff",
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 830,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          },
+          {
+            "id": "lyre4vjp1l489q",
+            "type": "button",
+            "label": "Secondary button",
+            "text": "See the features",
+            "position": {
+              "desktop": {
+                "x": 13.9,
+                "y": 72
+              },
+              "laptop": {
+                "x": 18,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 73
+              },
+              "mobile": {
+                "x": 0,
+                "y": 84
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "transparent",
+              "borderColor": "#ffffff",
+              "borderWidth": 1,
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 980,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "#features",
+              "newTab": false
+            }
+          },
+          {
+            "id": "lygxw90gpr489q",
+            "type": "text",
+            "label": "Counter",
+            "text": "01  /  03",
+            "position": {
+              "desktop": {
+                "x": 85,
+                "y": 90
+              },
+              "tablet": {
+                "x": 85,
+                "y": 88
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 15
+              }
+            },
+            "visibility": {
+              "desktop": true,
+              "laptop": true,
+              "tablet": true,
+              "mobile": false
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 12
+              },
+              "letterSpacing": 3,
+              "textAlign": {
+                "desktop": "right"
+              },
+              "color": "#bdb8e0"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 1200,
+                "duration": 1200,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sl3o7cnxsl489q",
+        "label": "Built for speed",
+        "hidden": false,
+        "background": {
+          "kind": "image",
+          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "imageAlt": "",
+          "fit": "cover",
+          "position": "right",
+          "kenBurns": "zoomIn",
+          "overlayColor": "#05050a",
+          "overlayOpacity": 0.25,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lydfnr6j6e489q",
+            "type": "shape",
+            "label": "Glow",
+            "shape": "circle",
+            "position": {
+              "desktop": {
+                "x": 61,
+                "y": 62
+              },
+              "tablet": {
+                "x": 60,
+                "y": 68
+              },
+              "mobile": {
+                "x": 20,
+                "y": 26
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 22
+              },
+              "tablet": {
+                "w": 36,
+                "h": 22
+              },
+              "mobile": {
+                "w": 60,
+                "h": 10
+              }
+            },
+            "style": {
+              "backgroundColor": "#8f7cff",
+              "opacity": 0.45,
+              "blur": 30
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 200,
+                "duration": 2000,
+                "easing": "easeOut"
+              },
+              "loop": {
+                "effect": "pulse",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "lyfb4e1dtr489q",
+            "type": "image",
+            "label": "Orb",
+            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "alt": "",
+            "position": {
+              "desktop": {
+                "x": 62,
+                "y": 12
+              },
+              "tablet": {
+                "x": 58,
+                "y": 10
+              },
+              "mobile": {
+                "x": 25,
+                "y": 3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 74
+              },
+              "tablet": {
+                "w": 40,
+                "h": 80
+              },
+              "mobile": {
+                "w": 50,
+                "h": 34
+              }
+            },
+            "style": {
+              "objectFit": "contain"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 300,
+                "duration": 1600,
+                "easing": "expoOut"
+              },
+              "loop": {
+                "effect": "float",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "lyxrg2cawr489q",
+            "type": "shape",
+            "label": "Eyebrow line",
+            "shape": "line",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 25.5
+              },
+              "tablet": {
+                "x": 0,
+                "y": 11.9
+              },
+              "mobile": {
+                "x": 0,
+                "y": 42.3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 2.8
+              },
+              "laptop": {
+                "w": 3.3
+              },
+              "tablet": {
+                "w": 4.6
+              },
+              "mobile": {
+                "w": 9
+              }
+            },
+            "style": {
+              "backgroundColor": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskLeft",
+                "delay": 380,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "ly9u9r1a0v489q",
+            "type": "text",
+            "label": "Eyebrow",
+            "text": "Built for speed",
+            "position": {
+              "desktop": {
+                "x": 4.2,
+                "y": 24
+              },
+              "laptop": {
+                "x": 4.8,
+                "y": 24
+              },
+              "tablet": {
+                "x": 6.6,
+                "y": 10
+              },
+              "mobile": {
+                "x": 12,
+                "y": 41
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 44
+              },
+              "tablet": {
+                "w": 60
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 13,
+                "tablet": 11
+              },
+              "letterSpacing": 4,
+              "fontWeight": "600",
+              "textTransform": "uppercase",
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lys1fzwecz489q",
+            "type": "heading",
+            "label": "Headline",
+            "text": "Lightweight by\n*design.*",
+            "level": 2,
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 30
+              },
+              "tablet": {
+                "x": 0,
+                "y": 15
+              },
+              "mobile": {
+                "x": 0,
+                "y": 45
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 56
+              },
+              "tablet": {
+                "w": 58
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 68,
+                "laptop": 58,
+                "tablet": 38,
+                "mobile": 36
+              },
+              "lineHeight": 1.05,
+              "fontWeight": "700",
+              "fontFamily": "display",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskUp",
+                "delay": 330,
+                "duration": 1350,
+                "easing": "expoOut"
+              }
+            },
+            "highlight": {
+              "style": "sweep",
+              "color": "#8f7cff"
+            }
+          },
+          {
+            "id": "lyfxvxnngw489q",
+            "type": "text",
+            "label": "Text",
+            "text": "No frameworks on your site, no layout shift.\nJust smooth, accessible motion.",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 56
+              },
+              "tablet": {
+                "x": 0,
+                "y": 41
+              },
+              "mobile": {
+                "x": 0,
+                "y": 60
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 46
+              },
+              "tablet": {
+                "w": 56
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 14,
+                "mobile": 15
+              },
+              "lineHeight": 1.75,
+              "color": "#cfcde0"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 600,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lypfda4z9e489q",
+            "type": "button",
+            "label": "Primary button",
+            "text": "Learn more",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 58.5
+              },
+              "mobile": {
+                "x": 0,
+                "y": 75
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "#8f7cff",
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 830,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          },
+          {
+            "id": "ly7nkflpoa489q",
+            "type": "button",
+            "label": "Secondary button",
+            "text": "Contact us",
+            "position": {
+              "desktop": {
+                "x": 13.2,
+                "y": 72
+              },
+              "laptop": {
+                "x": 17.1,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 73
+              },
+              "mobile": {
+                "x": 0,
+                "y": 84
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "transparent",
+              "borderColor": "#ffffff",
+              "borderWidth": 1,
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 980,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/contact",
+              "newTab": false
+            }
+          },
+          {
+            "id": "lyc45uiqsf489q",
+            "type": "text",
+            "label": "Counter",
+            "text": "02  /  03",
+            "position": {
+              "desktop": {
+                "x": 85,
+                "y": 90
+              },
+              "tablet": {
+                "x": 85,
+                "y": 88
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 15
+              }
+            },
+            "visibility": {
+              "desktop": true,
+              "laptop": true,
+              "tablet": true,
+              "mobile": false
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 12
+              },
+              "letterSpacing": 3,
+              "textAlign": {
+                "desktop": "right"
+              },
+              "color": "#bdb8e0"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 1200,
+                "duration": 1200,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sl1wdxk6co489q",
+        "label": "Works everywhere",
+        "hidden": false,
+        "background": {
+          "kind": "image",
+          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "imageAlt": "",
+          "fit": "cover",
+          "position": "right",
+          "kenBurns": "zoomIn",
+          "overlayColor": "#05050a",
+          "overlayOpacity": 0.25,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "ly2p77lmf7489q",
+            "type": "shape",
+            "label": "Glow",
+            "shape": "circle",
+            "position": {
+              "desktop": {
+                "x": 61,
+                "y": 62
+              },
+              "tablet": {
+                "x": 60,
+                "y": 68
+              },
+              "mobile": {
+                "x": 20,
+                "y": 26
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 22
+              },
+              "tablet": {
+                "w": 36,
+                "h": 22
+              },
+              "mobile": {
+                "w": 60,
+                "h": 10
+              }
+            },
+            "style": {
+              "backgroundColor": "#8f7cff",
+              "opacity": 0.45,
+              "blur": 30
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 200,
+                "duration": 2000,
+                "easing": "easeOut"
+              },
+              "loop": {
+                "effect": "pulse",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "ly1a50adbi489q",
+            "type": "image",
+            "label": "Orb",
+            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "alt": "",
+            "position": {
+              "desktop": {
+                "x": 62,
+                "y": 12
+              },
+              "tablet": {
+                "x": 58,
+                "y": 10
+              },
+              "mobile": {
+                "x": 25,
+                "y": 3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 34,
+                "h": 74
+              },
+              "tablet": {
+                "w": 40,
+                "h": 80
+              },
+              "mobile": {
+                "w": 50,
+                "h": 34
+              }
+            },
+            "style": {
+              "objectFit": "contain"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 300,
+                "duration": 1600,
+                "easing": "expoOut"
+              },
+              "loop": {
+                "effect": "float",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "lyb0qufy08489q",
+            "type": "shape",
+            "label": "Eyebrow line",
+            "shape": "line",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 25.5
+              },
+              "tablet": {
+                "x": 0,
+                "y": 11.9
+              },
+              "mobile": {
+                "x": 0,
+                "y": 42.3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 2.8
+              },
+              "laptop": {
+                "w": 3.3
+              },
+              "tablet": {
+                "w": 4.6
+              },
+              "mobile": {
+                "w": 9
+              }
+            },
+            "style": {
+              "backgroundColor": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskLeft",
+                "delay": 380,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lyk4p1kdkn489q",
+            "type": "text",
+            "label": "Eyebrow",
+            "text": "Works everywhere",
+            "position": {
+              "desktop": {
+                "x": 4.2,
+                "y": 24
+              },
+              "laptop": {
+                "x": 4.8,
+                "y": 24
+              },
+              "tablet": {
+                "x": 6.6,
+                "y": 10
+              },
+              "mobile": {
+                "x": 12,
+                "y": 41
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 44
+              },
+              "tablet": {
+                "w": 60
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 13,
+                "tablet": 11
+              },
+              "letterSpacing": 4,
+              "fontWeight": "600",
+              "textTransform": "uppercase",
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 150,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lytipvwt94489q",
+            "type": "heading",
+            "label": "Headline",
+            "text": "Blocks, shortcodes\nand *Elementor.*",
+            "level": 2,
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 30
+              },
+              "tablet": {
+                "x": 0,
+                "y": 15
+              },
+              "mobile": {
+                "x": 0,
+                "y": 45
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 56
+              },
+              "tablet": {
+                "w": 58
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 68,
+                "laptop": 58,
+                "tablet": 38,
+                "mobile": 36
+              },
+              "lineHeight": 1.05,
+              "fontWeight": "700",
+              "fontFamily": "display",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "maskUp",
+                "delay": 330,
+                "duration": 1350,
+                "easing": "expoOut"
+              }
+            },
+            "highlight": {
+              "style": "sweep",
+              "color": "#8f7cff"
+            }
+          },
+          {
+            "id": "lyjsmlbdbd489q",
+            "type": "text",
+            "label": "Text",
+            "text": "Place the same slider anywhere. Publish once,\nevery page updates.",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 56
+              },
+              "tablet": {
+                "x": 0,
+                "y": 41
+              },
+              "mobile": {
+                "x": 0,
+                "y": 60
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 46
+              },
+              "tablet": {
+                "w": 56
+              },
+              "mobile": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 18,
+                "tablet": 14,
+                "mobile": 15
+              },
+              "lineHeight": 1.75,
+              "color": "#cfcde0"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 600,
+                "duration": 1200,
+                "easing": "expoOut"
+              }
+            }
+          },
+          {
+            "id": "lyblq1rq9m489q",
+            "type": "button",
+            "label": "Primary button",
+            "text": "Start building",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 58.5
+              },
+              "mobile": {
+                "x": 0,
+                "y": 75
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "#8f7cff",
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 830,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          },
+          {
+            "id": "ly0fghftcv489q",
+            "type": "button",
+            "label": "Secondary button",
+            "text": "Read the guide",
+            "position": {
+              "desktop": {
+                "x": 16.1,
+                "y": 72
+              },
+              "laptop": {
+                "x": 20.8,
+                "y": 72
+              },
+              "tablet": {
+                "x": 0,
+                "y": 73
+              },
+              "mobile": {
+                "x": 0,
+                "y": 84
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15,
+                "tablet": 13,
+                "mobile": 14
+              },
+              "fontWeight": "600",
+              "color": "#ffffff",
+              "backgroundColor": "transparent",
+              "borderColor": "#ffffff",
+              "borderWidth": 1,
+              "borderRadius": 999,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 980,
+                "duration": 1050,
+                "easing": "expoOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          },
+          {
+            "id": "lysqxneglv489q",
+            "type": "text",
+            "label": "Counter",
+            "text": "03  /  03",
+            "position": {
+              "desktop": {
+                "x": 85,
+                "y": 90
+              },
+              "tablet": {
+                "x": 85,
+                "y": 88
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 15
+              }
+            },
+            "visibility": {
+              "desktop": true,
+              "laptop": true,
+              "tablet": true,
+              "mobile": false
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 12
+              },
+              "letterSpacing": 3,
+              "textAlign": {
+                "desktop": "right"
+              },
+              "color": "#bdb8e0"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 1200,
+                "duration": 1200,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

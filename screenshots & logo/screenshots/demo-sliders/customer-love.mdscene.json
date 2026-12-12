@@ -1,0 +1,448 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Customer love",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "slider",
+      "layout": "boxed",
+      "maxWidth": 1000,
+      "height": {
+        "desktop": 380,
+        "mobile": 420
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 6500,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "fade",
+      "transitionSpeed": 800,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 12
+      },
+      "arrows": false,
+      "arrowStyle": "round",
+      "bullets": "dots",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "accentColor": "#8f7cff",
+      "borderRadius": 16,
+      "shadow": "none"
+    },
+    "slides": [
+      {
+        "id": "sl1uy7l9rw4wjm",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#121220",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyn2n3ijr64wjm",
+            "type": "icon",
+            "label": "Quote mark",
+            "icon": "quote",
+            "position": {
+              "desktop": {
+                "x": 47,
+                "y": 12
+              },
+              "mobile": {
+                "x": 43,
+                "y": 10
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#8f7cff"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "ly77vgbon04wjm",
+            "type": "heading",
+            "text": "“Exactly what we needed. Our home page finally feels premium.”",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 32
+              },
+              "mobile": {
+                "x": 6,
+                "y": 28
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 32,
+                "mobile": 22
+              },
+              "lineHeight": 1.35,
+              "fontWeight": "500",
+              "fontFamily": "serif",
+              "italic": true,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "blurIn",
+                "delay": 200,
+                "duration": 1000,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "ly9afj4g614wjm",
+            "type": "text",
+            "text": "Maria S. · Designer",
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 76
+              },
+              "mobile": {
+                "x": 6,
+                "y": 80
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14
+              },
+              "letterSpacing": 3,
+              "textTransform": "uppercase",
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 900,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "slcp91xpcn4wjm",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#121220",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lygr6s7d094wjm",
+            "type": "icon",
+            "label": "Quote mark",
+            "icon": "quote",
+            "position": {
+              "desktop": {
+                "x": 47,
+                "y": 12
+              },
+              "mobile": {
+                "x": 43,
+                "y": 10
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#8f7cff"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "lyw1mww8a44wjm",
+            "type": "heading",
+            "text": "“Set up in minutes and it looks perfect on phones.”",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 32
+              },
+              "mobile": {
+                "x": 6,
+                "y": 28
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 32,
+                "mobile": 22
+              },
+              "lineHeight": 1.35,
+              "fontWeight": "500",
+              "fontFamily": "serif",
+              "italic": true,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "blurIn",
+                "delay": 200,
+                "duration": 1000,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "ly4zmvypnh4wjm",
+            "type": "text",
+            "text": "Paolo R. · Shop owner",
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 76
+              },
+              "mobile": {
+                "x": 6,
+                "y": 80
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14
+              },
+              "letterSpacing": 3,
+              "textTransform": "uppercase",
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 900,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "sladggcolm4wjm",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#121220",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "ly7f37zhyp4wjm",
+            "type": "icon",
+            "label": "Quote mark",
+            "icon": "quote",
+            "position": {
+              "desktop": {
+                "x": 47,
+                "y": 12
+              },
+              "mobile": {
+                "x": 43,
+                "y": 10
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 40
+              },
+              "color": "#8f7cff"
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            }
+          },
+          {
+            "id": "ly7mvhhbcg4wjm",
+            "type": "heading",
+            "text": "“The animations are smooth and the page stays fast.”",
+            "level": 3,
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 32
+              },
+              "mobile": {
+                "x": 6,
+                "y": 28
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 32,
+                "mobile": 22
+              },
+              "lineHeight": 1.35,
+              "fontWeight": "500",
+              "fontFamily": "serif",
+              "italic": true,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "blurIn",
+                "delay": 200,
+                "duration": 1000,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lyldhp8dsq4wjm",
+            "type": "text",
+            "text": "Jen D. · Developer",
+            "position": {
+              "desktop": {
+                "x": 15,
+                "y": 76
+              },
+              "mobile": {
+                "x": 6,
+                "y": 80
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 70
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14
+              },
+              "letterSpacing": 3,
+              "textTransform": "uppercase",
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 900,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

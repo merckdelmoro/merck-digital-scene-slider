@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mdscene/slider",
+	"version": "1.0.0",
+	"title": "Merck Digital - Scene Slider",
+	"category": "media",
+	"description": "Shows a slider, carousel or hero scene made in Scene Slider › Sliders.",
+	"keywords": [ "slider", "carousel", "hero", "slideshow", "banner" ],
+	"textdomain": "merck-digital-scene-slider",
+	"attributes": {
+		"sliderId": {
+			"type": "number",
+			"default": 0
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"spacing": {
+			"margin": [ "top", "bottom" ]
+		}
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "mdscene-player"
+}

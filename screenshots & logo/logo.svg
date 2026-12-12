@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1263 256" width="1263" height="256"><title>Merck Digital - Scene Slider</title><defs>
+	<linearGradient id="wbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b88ff"/><stop offset=".48" stop-color="#6d4aff"/><stop offset="1" stop-color="#2f2170"/></linearGradient>
+	<radialGradient id="wglow" cx=".92" cy=".04" r=".75"><stop offset="0" stop-color="#ffb46e" stop-opacity=".85"/><stop offset="1" stop-color="#ffb46e" stop-opacity="0"/></radialGradient>
+	<linearGradient id="wstage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241b4d"/><stop offset="1" stop-color="#140f2b"/></linearGradient>
+	<linearGradient id="wbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b8" stop-opacity=".95"/><stop offset="1" stop-color="#f5a35b" stop-opacity=".05"/></linearGradient>
+	<radialGradient id="wspot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe9c9"/><stop offset="1" stop-color="#f5a35b" stop-opacity="0"/></radialGradient>
+	<clipPath id="wcard"><rect x="34" y="76" width="154" height="116" rx="20"/></clipPath></defs>
+	<rect width="256" height="256" rx="58" fill="url(#wbg)"/>
+	<rect width="256" height="256" rx="58" fill="url(#wglow)"/>
+	<rect x="1.5" y="1.5" width="253" height="253" rx="56.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/>
+	<rect x="92" y="44" width="130" height="98" rx="17" fill="#fff" fill-opacity=".2"/>
+	<rect x="62" y="60" width="142" height="107" rx="18" fill="#fff" fill-opacity=".4"/>
+	<rect x="34" y="76" width="154" height="116" rx="20" fill="url(#wstage)"/>
+	<g clip-path="url(#wcard)">
+		<path d="M98 76h28l44 116H54z" fill="url(#wbeam)"/>
+		<ellipse cx="112" cy="180" rx="56" ry="14" fill="url(#wspot)"/>
+	</g>
+	<path d="M112 118c2.6 13.6 7.4 18.4 21 21-13.6 2.6-18.4 7.4-21 21-2.6-13.6-7.4-18.4-21-21 13.6-2.6 18.4-7.4 21-21z" fill="#fff"/>
+	<rect x="34" y="76" width="154" height="116" rx="20" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+	<rect x="94" y="212" width="30" height="10" rx="5" fill="#fff"/>
+	<circle cx="140" cy="217" r="5" fill="#fff" fill-opacity=".5"/>
+	<circle cx="158" cy="217" r="5" fill="#fff" fill-opacity=".5"/><text x="318" y="92" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="38" letter-spacing="7" fill="#6d4aff">MERCK DIGITAL</text><text x="310" y="206" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-weight="700" font-size="124" letter-spacing="-3" fill="#14121f">Scene <tspan fill="#6d4aff">Slider</tspan></text></svg>

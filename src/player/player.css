@@ -1,0 +1,247 @@
+/* Merck Digital - Scene Slider: the slider module on the site, in the block editor and in the admin builder.
+   Every rule is scoped to .mdsc* classes, so it never styles the theme or other plugins.
+   The module is a size container (`mdsc`): the per-screen-size rules built by src/shared/css.ts
+   react to the module's own width (the window, a narrow column, or the editor's device frame).
+   Layer nesting: .mdsc-layer (position, size, keyframe steps) > .mdsc-anim (entrance / exit)
+   > .mdsc-loop (loop effect) > .mdsc-content (the look). Each level animates its own transform. */
+
+.mdsc {
+	container: mdsc / inline-size;
+	--mdsc-h: 560px;
+	--mdsc-items: 1;
+	--mdsc-gap: 0px;
+	--mdsc-speed: 800ms;
+	--mdsc-max: 1240px;
+	--mdsc-radius: 0px;
+	--mdsc-bg: #0f0f14;
+	--mdsc-accent: #7c6cff;
+	--mdsc-dir: 1;
+	position: relative;
+	width: 100%;
+	color: #fff;
+	line-height: 1.3;
+	text-align: left;
+}
+.mdsc *, .mdsc *::before, .mdsc *::after { box-sizing: border-box; }
+.mdsc-boxed { max-width: var(--mdsc-max); margin-inline: auto; }
+.mdsc-frame { position: relative; border-radius: var(--mdsc-radius); overflow: hidden; background: var(--mdsc-bg); }
+.mdsc-shadow-sm .mdsc-frame { box-shadow: 0 4px 14px rgba(0,0,0,.14); }
+.mdsc-shadow-md .mdsc-frame { box-shadow: 0 14px 34px rgba(0,0,0,.2); }
+.mdsc-shadow-lg .mdsc-frame { box-shadow: 0 28px 70px rgba(0,0,0,.3); }
+.mdsc:focus-visible { outline: 2px solid var(--mdsc-accent); outline-offset: 3px; }
+
+/* Themes often style headings, marks, buttons and links globally: reset them inside the module. */
+.mdsc h1.mdsc-h, .mdsc h2.mdsc-h, .mdsc h3.mdsc-h, .mdsc h4.mdsc-h, .mdsc h5.mdsc-h, .mdsc h6.mdsc-h { margin: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; line-height: inherit; border: 0; background: none; }
+.mdsc .mdsc-content, .mdsc .mdsc-content:hover, .mdsc .mdsc-content:visited { text-decoration: none; box-shadow: none; }
+.mdsc button { min-height: 0; margin: 0; letter-spacing: normal; text-transform: none; line-height: 1; box-shadow: none; }
+.mdsc img, .mdsc video { max-width: none; border: 0; border-radius: 0; box-shadow: none; margin: 0; }
+
+/* ---- Stage and slides (slider / hero) ---- */
+.mdsc-viewport { position: relative; height: var(--mdsc-h); overflow: hidden; perspective: 1600px; touch-action: pan-y; }
+.mdsc-slide { position: absolute; inset: 0; visibility: hidden; z-index: 0; will-change: transform, opacity; }
+.mdsc-slide.is-active, .mdsc-slide.is-leaving, .mdsc-slide.is-entering { visibility: visible; }
+.mdsc-slide.is-active { z-index: 2; }
+.mdsc-slide.is-leaving { z-index: 1; }
+.mdsc-slide.is-entering { z-index: 2; transition: none !important; }
+.mdsc-slide.is-running { transition: transform var(--mdsc-speed) cubic-bezier(.65,0,.35,1), opacity var(--mdsc-speed) ease, filter var(--mdsc-speed) ease; }
+
+.mdsc-t-slide .mdsc-slide.is-entering { transform: translateX(calc(100% * var(--mdsc-dir))); }
+.mdsc-t-slide .mdsc-slide.is-leaving.is-running { transform: translateX(calc(-100% * var(--mdsc-dir))); }
+.mdsc-t-slideUp .mdsc-slide.is-entering { transform: translateY(calc(100% * var(--mdsc-dir))); }
+.mdsc-t-slideUp .mdsc-slide.is-leaving.is-running { transform: translateY(calc(-100% * var(--mdsc-dir))); }
+.mdsc-t-fade .mdsc-slide.is-entering { opacity: 0; }
+/* Fade: the leaving slide stays solid underneath while the next one fades in over it, so the two
+   never dim together (which would let the base colour show through mid-way). Only its layers fade. */
+.mdsc-t-fade .mdsc-slide.is-leaving .mdsc-layers { transition: opacity var(--mdsc-speed) ease; }
+.mdsc-t-fade .mdsc-slide.is-leaving.is-running .mdsc-layers { opacity: 0; }
+.mdsc-t-zoom .mdsc-slide.is-entering { opacity: 0; transform: scale(1.18); }
+.mdsc-t-zoom .mdsc-slide.is-leaving.is-running { opacity: 0; transform: scale(.92); }
+.mdsc-t-parallax .mdsc-slide.is-entering { transform: translateX(calc(100% * var(--mdsc-dir))); }
+.mdsc-t-parallax .mdsc-slide.is-leaving.is-running { transform: translateX(calc(-35% * var(--mdsc-dir))); filter: brightness(.5); }
+.mdsc-t-flip .mdsc-viewport { background: #000; }
+.mdsc-t-flip .mdsc-slide { backface-visibility: hidden; }
+.mdsc-t-flip .mdsc-slide.is-entering { transform: rotateY(calc(90deg * var(--mdsc-dir))); opacity: 0; }
+.mdsc-t-flip .mdsc-slide.is-leaving.is-running { transform: rotateY(calc(-90deg * var(--mdsc-dir))); opacity: 0; }
+.mdsc-t-none .mdsc-slide.is-running { transition: none; }
+
+.mdsc-stage { position: absolute; inset: 0; overflow: hidden; }
+.mdsc-slide-link { position: absolute; inset: 0; z-index: 1; }
+
+/* ---- Carousel (several items side by side) ---- */
+.mdsc-kind-carousel .mdsc-frame { background: transparent; overflow: hidden; }
+.mdsc-track { display: flex; gap: var(--mdsc-gap); transform: translateX(calc(var(--mdsc-i, 0) * -1 * (100% + var(--mdsc-gap)) / var(--mdsc-items))); transition: transform var(--mdsc-speed) cubic-bezier(.65,0,.35,1); touch-action: pan-y; }
+.mdsc-item { position: relative; flex: 0 0 calc((100% - (var(--mdsc-items) - 1) * var(--mdsc-gap)) / var(--mdsc-items)); height: var(--mdsc-h); border-radius: var(--mdsc-radius); overflow: hidden; background: var(--mdsc-bg); }
+.mdsc-item .mdsc-slide { visibility: visible; position: absolute; inset: 0; }
+
+/* ---- Backgrounds ---- */
+.mdsc-bg { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.mdsc-global-bg { pointer-events: none; }
+.mdsc-parallax .mdsc-bg { inset: -12% 0; transform: translateY(var(--mdsc-par, 0px)); will-change: transform; }
+.mdsc-bg-media { position: absolute; inset: 0; }
+.mdsc-bg-media img, .mdsc-bg-media video { width: 100%; height: 100%; display: block; }
+.mdsc-bg-overlay { position: absolute; inset: 0; pointer-events: none; }
+/* Ken Burns keeps going while the slide leaves (the same animation, so it does not restart). */
+.mdsc-slide:is(.is-playing, .is-leaving) .mdsc-kb-zoomIn { animation: mdsc-kb-zoomIn var(--mdsc-kb, 8s) linear both; }
+.mdsc-slide:is(.is-playing, .is-leaving) .mdsc-kb-zoomOut { animation: mdsc-kb-zoomOut var(--mdsc-kb, 8s) linear both; }
+.mdsc-slide:is(.is-playing, .is-leaving) .mdsc-kb-panLeft { animation: mdsc-kb-panLeft var(--mdsc-kb, 8s) linear both; }
+.mdsc-slide:is(.is-playing, .is-leaving) .mdsc-kb-panRight { animation: mdsc-kb-panRight var(--mdsc-kb, 8s) linear both; }
+@keyframes mdsc-kb-zoomIn { from { transform: scale(1); } to { transform: scale(1.16); } }
+@keyframes mdsc-kb-zoomOut { from { transform: scale(1.16); } to { transform: scale(1); } }
+@keyframes mdsc-kb-panLeft { from { transform: scale(1.14) translateX(4%); } to { transform: scale(1.14) translateX(-4%); } }
+@keyframes mdsc-kb-panRight { from { transform: scale(1.14) translateX(-4%); } to { transform: scale(1.14) translateX(4%); } }
+
+/* ---- Layers ---- */
+/* The layer area: the whole stage, or a centred box at most --mdsc-content-w wide and at least
+   --mdsc-pad from each side, so layers can line up with the theme's content width. */
+.mdsc-layers { position: absolute; inset-block: 0; inset-inline: max(var(--mdsc-pad, 0px), calc((100% - var(--mdsc-content-w, 100%)) / 2)); z-index: 2; pointer-events: none; }
+.mdsc-layer { position: absolute; left: 0; top: 0; pointer-events: auto; }
+.mdsc-anim, .mdsc-loop { width: 100%; height: 100%; }
+.mdsc-content { display: block; width: 100%; height: 100%; margin: 0; font: inherit; color: inherit; text-decoration: none; white-space: pre-line; overflow-wrap: break-word; }
+.mdsc-group-layer { width: 100%; height: 100%; pointer-events: none; }
+.mdsc-content.mdsc-group { position: relative; white-space: normal; }
+.mdsc-editing .mdsc-group-layer { pointer-events: auto; }
+.mdsc-content.mdsc-heading { font-weight: 700; line-height: 1.1; }
+.mdsc-content.mdsc-button { display: inline-flex; align-items: center; justify-content: center; gap: .5em; width: auto; height: auto; padding: .85em 1.6em; border-radius: 999px; background: var(--mdsc-accent); color: #fff; font-weight: 600; cursor: pointer; border: 0; white-space: nowrap; line-height: 1.2; transition: filter .2s ease, transform .2s ease; }
+.mdsc-content.mdsc-button.is-sized { width: 100%; }
+.mdsc-content.mdsc-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.mdsc-content.mdsc-image { overflow: hidden; }
+.mdsc-content.mdsc-image img { width: 100%; height: 100%; display: block; object-fit: inherit; }
+.mdsc-content.mdsc-shape { background: var(--mdsc-accent); min-width: 8px; min-height: 2px; }
+.mdsc-content.mdsc-shape-circle { border-radius: 50%; }
+.mdsc-content.mdsc-icon { display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; }
+.mdsc-content.mdsc-icon svg, .mdsc-content.mdsc-button svg { width: 1em; height: 1em; flex: none; }
+.mdsc-clickable { cursor: pointer; }
+button.mdsc-content.mdsc-clickable:not(.mdsc-button) { padding: 0; border: 0; background: none; text-align: inherit; }
+.mdsc-missing { display: grid; place-items: center; width: 100%; height: 100%; min-height: 60px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.6); font-size: 12px; }
+.mdsc-empty { padding: 32px; text-align: center; color: #888; border: 1px dashed #bbb; border-radius: 8px; }
+a.mdsc-content:focus-visible, button.mdsc-content:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Entrance / exit / loop: the names and timings come from each layer (inline custom properties).
+   A layer with an entrance stays hidden until its slide plays, so it never shows in place first
+   and then jumps back to where its entrance starts. Cards only wait for the first view. */
+.mdsc:not(.mdsc-editing):not(.mdsc-kind-carousel) .mdsc-slide:not(.is-playing):not(.is-leaving) .mdsc-anim[data-in],
+.mdsc.is-waiting .mdsc-anim[data-in] { opacity: 0; }
+.mdsc-slide.is-playing .mdsc-anim[data-in] { animation: var(--mdsc-in) var(--mdsc-in-dur, 800ms) var(--mdsc-in-ease, ease) var(--mdsc-in-delay, 0ms) both; }
+.mdsc-slide.is-leaving .mdsc-anim[data-out] { animation: var(--mdsc-out) var(--mdsc-out-dur, 500ms) var(--mdsc-out-ease, ease) 0ms both; }
+.mdsc-slide:is(.is-playing, .is-leaving) .mdsc-loop[data-loop] { animation: var(--mdsc-loop) var(--mdsc-loop-dur, 2000ms) ease-in-out var(--mdsc-loop-delay, 0ms) infinite; }
+
+@keyframes mdsc-in-fade { from { opacity: 0; } }
+@keyframes mdsc-in-slideUp { from { opacity: 0; transform: translateY(40px); } }
+@keyframes mdsc-in-slideDown { from { opacity: 0; transform: translateY(-40px); } }
+@keyframes mdsc-in-slideLeft { from { opacity: 0; transform: translateX(60px); } }
+@keyframes mdsc-in-slideRight { from { opacity: 0; transform: translateX(-60px); } }
+@keyframes mdsc-in-zoomIn { from { opacity: 0; transform: scale(.6); } }
+@keyframes mdsc-in-zoomOut { from { opacity: 0; transform: scale(1.5); } }
+@keyframes mdsc-in-rotateIn { from { opacity: 0; transform: rotate(-25deg) scale(.8); } }
+@keyframes mdsc-in-flipX { from { opacity: 0; transform: perspective(800px) rotateX(90deg); } }
+@keyframes mdsc-in-flipY { from { opacity: 0; transform: perspective(800px) rotateY(90deg); } }
+@keyframes mdsc-in-blurIn { from { opacity: 0; filter: blur(16px); } }
+@keyframes mdsc-in-maskUp { from { clip-path: inset(100% 0 0 0); transform: translateY(20%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mdsc-in-maskLeft { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes mdsc-out-fade { to { opacity: 0; } }
+@keyframes mdsc-out-slideUp { to { opacity: 0; transform: translateY(-40px); } }
+@keyframes mdsc-out-slideDown { to { opacity: 0; transform: translateY(40px); } }
+@keyframes mdsc-out-slideLeft { to { opacity: 0; transform: translateX(-60px); } }
+@keyframes mdsc-out-slideRight { to { opacity: 0; transform: translateX(60px); } }
+@keyframes mdsc-out-zoomIn { to { opacity: 0; transform: scale(1.4); } }
+@keyframes mdsc-out-zoomOut { to { opacity: 0; transform: scale(.6); } }
+@keyframes mdsc-out-blurOut { to { opacity: 0; filter: blur(16px); } }
+@keyframes mdsc-loop-pulse { 50% { transform: scale(1.06); } }
+@keyframes mdsc-loop-float { 50% { transform: translateY(-10px); } }
+@keyframes mdsc-loop-wobble { 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes mdsc-loop-spin { to { transform: rotate(360deg); } }
+@keyframes mdsc-loop-bounce { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-14px); } 60% { transform: translateY(-6px); } }
+@keyframes mdsc-loop-glow { 50% { filter: drop-shadow(0 0 14px var(--mdsc-accent)); } }
+
+/* Highlighted *words*: a colour, an underline or box that draws in, or a colour sweep. */
+.mdsc .mdsc-hl { color: inherit; background: none; padding: 0 .08em; position: relative; z-index: 0; }
+.mdsc .mdsc-hl-color { color: var(--mdsc-hl); }
+.mdsc .mdsc-hl-underline, .mdsc .mdsc-hl-box { background-repeat: no-repeat; background-position: 0 100%; background-size: 100% var(--mdsc-hl-h, .14em); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mdsc .mdsc-hl-underline { background-image: linear-gradient(var(--mdsc-hl), var(--mdsc-hl)); --mdsc-hl-h: .12em; }
+.mdsc .mdsc-hl-box { background-image: linear-gradient(var(--mdsc-hl), var(--mdsc-hl)); --mdsc-hl-h: 100%; color: #111; border-radius: .12em; }
+.mdsc .mdsc-hl-sweep {
+	background-image: linear-gradient(var(--mdsc-hl), var(--mdsc-hl)), linear-gradient(currentColor, currentColor);
+	background-repeat: no-repeat; background-size: 100% 100%, 100% 100%; background-position: 0 0;
+	-webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+	-webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.mdsc-slide.is-playing .mdsc-hl-underline, .mdsc-slide.is-playing .mdsc-hl-box { animation: mdsc-hl-draw .7s cubic-bezier(.65,0,.35,1) var(--mdsc-hl-delay, 0ms) both; }
+.mdsc-slide.is-playing .mdsc-hl-sweep { animation: mdsc-hl-sweep .8s cubic-bezier(.65,0,.35,1) var(--mdsc-hl-delay, 0ms) both; }
+@keyframes mdsc-hl-draw { from { background-size: 0% var(--mdsc-hl-h, .14em); } }
+@keyframes mdsc-hl-sweep { from { background-size: 0% 100%, 100% 100%; } }
+
+/* ---- Navigation ---- */
+.mdsc .mdsc-arrow { position: absolute; top: 50%; z-index: 5; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; transform: translateY(-50%); border: 0; color: #fff; background: rgba(0,0,0,.35); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); cursor: pointer; transition: background .2s ease, color .2s ease; }
+.mdsc .mdsc-arrow:hover { background: var(--mdsc-accent); color: #fff; }
+.mdsc .mdsc-arrow:disabled { opacity: .35; cursor: default; }
+.mdsc-arrow.is-prev { left: 16px; }
+.mdsc-arrow.is-next { right: 16px; }
+.mdsc-arrows-round .mdsc-arrow { border-radius: 50%; }
+.mdsc-arrows-square .mdsc-arrow { border-radius: 6px; }
+.mdsc.mdsc-arrows-minimal .mdsc-arrow { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; width: 36px; }
+.mdsc.mdsc-arrows-minimal .mdsc-arrow:hover { background: none; color: var(--mdsc-accent); }
+.mdsc-kind-carousel .mdsc-arrow { background: rgba(0,0,0,.55); }
+/* Carousels show several cards at once, so the arrows get a gutter of their own beside the cards
+   instead of covering the first and last card's content. */
+.mdsc-kind-carousel.mdsc-has-arrows .mdsc-viewport-carousel { margin-inline: 60px; overflow: hidden; border-radius: var(--mdsc-radius); }
+.mdsc-kind-carousel .mdsc-arrow.is-prev { left: 4px; }
+.mdsc-kind-carousel .mdsc-arrow.is-next { right: 4px; }
+.mdsc-bullets { position: absolute; left: 0; right: 0; bottom: 18px; z-index: 5; display: flex; justify-content: center; gap: 8px; padding: 0 16px; }
+.mdsc-kind-carousel .mdsc-bullets { position: static; margin-top: 16px; }
+.mdsc .mdsc-bullet { border: 0; padding: 0; cursor: pointer; background: rgba(255,255,255,.45); transition: background .2s ease, width .25s ease; }
+.mdsc-kind-carousel .mdsc-bullet { background: color-mix(in srgb, currentColor 30%, transparent); }
+.mdsc-kind-carousel { color: inherit; }
+.mdsc-kind-carousel .mdsc-frame { color: #fff; }
+.mdsc-bullets-dots .mdsc-bullet { width: 10px; height: 10px; border-radius: 50%; }
+.mdsc-bullets-dots .mdsc-bullet[aria-current="true"] { width: 26px; border-radius: 999px; }
+.mdsc-bullets-lines .mdsc-bullet { width: 16px; height: 3px; border-radius: 2px; }
+.mdsc-bullets-lines .mdsc-bullet[aria-current="true"] { width: 40px; }
+.mdsc .mdsc-bullets-numbers .mdsc-bullet { min-width: 30px; height: 30px; border-radius: 50%; font: 600 12px/30px system-ui, sans-serif; color: #fff; background: rgba(0,0,0,.35); }
+.mdsc .mdsc-bullet[aria-current="true"] { background: var(--mdsc-accent); color: #fff; }
+.mdsc-progress { position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; height: 3px; background: rgba(255,255,255,.15); }
+.mdsc-progress > span { display: block; height: 100%; width: 100%; background: var(--mdsc-accent); transform-origin: 0 50%; animation: mdsc-progress var(--mdsc-slide-ms, 6000ms) linear both; }
+.mdsc.is-paused .mdsc-progress > span { animation-play-state: paused; }
+@keyframes mdsc-progress { from { transform: scaleX(0); } }
+.mdsc-thumbs { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 2px; }
+.mdsc .mdsc-thumb { flex: 0 0 auto; width: 96px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; cursor: pointer; background: #222 center / cover no-repeat; opacity: .65; transition: opacity .2s ease, border-color .2s ease; }
+.mdsc .mdsc-thumb[aria-current="true"] { opacity: 1; border-color: var(--mdsc-accent); }
+.mdsc .mdsc-pause { position: absolute; right: 14px; bottom: 14px; z-index: 6; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(0,0,0,.35); cursor: pointer; opacity: .7; }
+.mdsc .mdsc-pause:hover, .mdsc .mdsc-pause:focus-visible { opacity: 1; }
+.mdsc-has-bullets .mdsc-pause { bottom: 12px; }
+
+/* ---- Scroll pinning: the module stays in view while each screen of scrolling shows one slide ---- */
+.mdsc-pin { position: relative; }
+.mdsc-pin-sticky { position: sticky; top: var(--mdsc-pin-top, 0px); }
+
+/* ---- Phones ---- */
+@container mdsc (max-width: 640px) {
+	.mdsc .mdsc-arrow { width: 38px; height: 38px; }
+	.mdsc-arrow.is-prev { left: 8px; }
+	.mdsc-arrow.is-next { right: 8px; }
+	.mdsc-kind-carousel.mdsc-has-arrows .mdsc-viewport-carousel { margin-inline: 44px; }
+	.mdsc-kind-carousel .mdsc-arrow.is-prev { left: 2px; }
+	.mdsc-kind-carousel .mdsc-arrow.is-next { right: 2px; }
+	.mdsc .mdsc-thumb { width: 72px; height: 44px; }
+}
+
+/* ---- The editor draws layers still (animations play only on "Play") ---- */
+.mdsc-editing .mdsc-layer { cursor: move; }
+.mdsc-editing a, .mdsc-editing button.mdsc-content { pointer-events: none; }
+
+/* ---- Placeholder: holds the slider's place at its own size until the player has drawn it ----
+   The sizes come from the page as numbers (class-mdscene-renderer.php): --mdsc-ph-d/l/t/m. */
+.mdsc-host { container: mdsc-host / inline-size; display: block; width: 100%; }
+.mdsc-host.is-boxed { max-width: var(--mdsc-ph-max, 1240px); margin-inline: auto; }
+.mdsc-placeholder { display: block; width: 100%; height: var(--mdsc-ph-d, 560px); border-radius: var(--mdsc-ph-radius, 0); background: var(--mdsc-ph-bg, #0f0f14); }
+.mdsc-host.is-fullscreen .mdsc-placeholder { height: calc(100svh - var(--mdsc-ph-offset, 0px)); }
+@container mdsc-host (max-width: 1280px) { .mdsc-placeholder { height: var(--mdsc-ph-l, var(--mdsc-ph-d, 560px)); } }
+@container mdsc-host (max-width: 1024px) { .mdsc-placeholder { height: var(--mdsc-ph-t, var(--mdsc-ph-l, var(--mdsc-ph-d, 560px))); } }
+@container mdsc-host (max-width: 640px) { .mdsc-placeholder { height: var(--mdsc-ph-m, var(--mdsc-ph-t, var(--mdsc-ph-l, var(--mdsc-ph-d, 560px)))); } }
+.mdsc-host.is-fullscreen .mdsc-placeholder { height: calc(100svh - var(--mdsc-ph-offset, 0px)) !important; }
+.mdsc-host.is-ready > .mdsc-placeholder { display: none; }
+.mdsc-notice { padding: 14px 16px; border: 1px dashed #c3c4c7; border-radius: 8px; background: #f6f7f7; color: #50575e; font: 13px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+	.mdsc-slide, .mdsc-track, .mdsc-anim, .mdsc-loop, .mdsc-layer, .mdsc-bg-media, .mdsc-hl, .mdsc-progress > span { animation: none !important; transition: none !important; }
+	.mdsc .mdsc-anim[data-in] { opacity: 1 !important; }
+}

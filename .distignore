@@ -1,0 +1,20 @@
+# Left out of the plugin zip when it is built with `wp dist-archive`.
+# (`npm run plugin-zip` uses tools/plugin-zip.mjs, which lists what goes in instead.)
+.git
+.github
+.gitignore
+.distignore
+node_modules
+src
+tools
+package.json
+package-lock.json
+webpack.config.js
+postcss.config.js
+tsconfig.json
+screenshots & logo
+*.zip
+*.log
+*.map
+.DS_Store
+Thumbs.db

@@ -1,0 +1,311 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Summer sale promo",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "slider",
+      "layout": "boxed",
+      "maxWidth": 1240,
+      "height": {
+        "desktop": 520,
+        "tablet": 520,
+        "mobile": 640
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 6000,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "fade",
+      "transitionSpeed": 800,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 12
+      },
+      "arrows": true,
+      "arrowStyle": "round",
+      "bullets": "dots",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "backgroundColor": "#0f0e1a",
+      "accentColor": "#8f7cff",
+      "borderRadius": 18,
+      "shadow": "lg"
+    },
+    "slides": [
+      {
+        "id": "slvzgcnqi54kfi",
+        "hidden": false,
+        "background": {
+          "kind": "gradient",
+          "gradient": {
+            "from": "#100f1c",
+            "to": "#2b2160",
+            "angle": 90
+          },
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lytu2sp5lm4kfi",
+            "type": "shape",
+            "label": "Glow",
+            "shape": "circle",
+            "position": {
+              "desktop": {
+                "x": 56,
+                "y": 10
+              },
+              "mobile": {
+                "x": 18,
+                "y": 2
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 38,
+                "h": 80
+              },
+              "mobile": {
+                "w": 64,
+                "h": 36
+              }
+            },
+            "style": {
+              "backgroundColor": "#8f7cff",
+              "opacity": 0.25,
+              "blur": 30
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 0,
+                "duration": 1400,
+                "easing": "easeOut"
+              },
+              "loop": {
+                "effect": "pulse",
+                "duration": 5000
+              }
+            }
+          },
+          {
+            "id": "ly4781ne2n4kfi",
+            "type": "image",
+            "label": "Orb",
+            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "alt": "",
+            "position": {
+              "desktop": {
+                "x": 60,
+                "y": 10
+              },
+              "mobile": {
+                "x": 25,
+                "y": 3
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 30,
+                "h": 80
+              },
+              "mobile": {
+                "w": 50,
+                "h": 40
+              }
+            },
+            "style": {
+              "objectFit": "contain"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 200,
+                "duration": 1100,
+                "easing": "expoOut"
+              },
+              "loop": {
+                "effect": "float",
+                "duration": 4200
+              }
+            }
+          },
+          {
+            "id": "lyla9q2vg44kfi",
+            "type": "text",
+            "label": "Eyebrow",
+            "text": "LIMITED OFFER",
+            "position": {
+              "desktop": {
+                "x": 7,
+                "y": 24
+              },
+              "mobile": {
+                "x": 6,
+                "y": 48
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 13
+              },
+              "letterSpacing": 4,
+              "fontWeight": "700",
+              "color": "#f5c26b"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 300,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "lyhkyv736u4kfi",
+            "type": "heading",
+            "label": "Headline",
+            "text": "*20% off* your\nfirst order",
+            "level": 2,
+            "position": {
+              "desktop": {
+                "x": 7,
+                "y": 31
+              },
+              "mobile": {
+                "x": 6,
+                "y": 53
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 46
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 54,
+                "tablet": 44,
+                "mobile": 34
+              },
+              "lineHeight": 1.05,
+              "fontWeight": "800",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 450,
+                "duration": 900,
+                "easing": "expoOut"
+              }
+            },
+            "highlight": {
+              "style": "box",
+              "color": "#f5c26b"
+            }
+          },
+          {
+            "id": "lyw4pi5nm34kfi",
+            "type": "text",
+            "label": "Text",
+            "text": "Use code WELCOME20 at checkout. Ends Sunday.",
+            "position": {
+              "desktop": {
+                "x": 7,
+                "y": 60
+              },
+              "mobile": {
+                "x": 6,
+                "y": 77
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 40
+              },
+              "mobile": {
+                "w": 88
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 17,
+                "mobile": 15
+              },
+              "color": "#d4d4dc"
+            },
+            "animation": {
+              "in": {
+                "effect": "fade",
+                "delay": 800,
+                "duration": 800,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "ly8rht65174kfi",
+            "type": "button",
+            "label": "Button",
+            "text": "Claim the offer",
+            "position": {
+              "desktop": {
+                "x": 7,
+                "y": 72
+              },
+              "mobile": {
+                "x": 6,
+                "y": 86
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 15
+              },
+              "fontWeight": "700",
+              "color": "#ffffff",
+              "backgroundColor": "#8f7cff",
+              "borderRadius": 8,
+              "paddingX": 28,
+              "paddingY": 14
+            },
+            "animation": {
+              "in": {
+                "effect": "zoomIn",
+                "delay": 1050,
+                "duration": 600,
+                "easing": "backOut"
+              }
+            },
+            "action": {
+              "kind": "link",
+              "href": "/",
+              "newTab": false
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

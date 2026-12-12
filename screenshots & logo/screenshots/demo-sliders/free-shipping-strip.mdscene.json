@@ -1,0 +1,241 @@
+{
+  "format": "merck-digital-scene-slider",
+  "version": 1,
+  "name": "Free shipping strip",
+  "document": {
+    "version": 1,
+    "settings": {
+      "kind": "slider",
+      "layout": "fullWidth",
+      "maxWidth": 1240,
+      "height": {
+        "desktop": 44,
+        "mobile": 44
+      },
+      "fullScreenOffset": 0,
+      "autoplay": true,
+      "delay": 4000,
+      "pauseOnHover": true,
+      "loop": true,
+      "transition": "fade",
+      "transitionSpeed": 400,
+      "itemsPerView": {
+        "desktop": 3,
+        "tablet": 2,
+        "mobile": 1
+      },
+      "gap": {
+        "desktop": 24,
+        "mobile": 12
+      },
+      "arrows": false,
+      "arrowStyle": "round",
+      "bullets": "none",
+      "thumbnails": false,
+      "progressBar": false,
+      "swipe": true,
+      "keyboard": true,
+      "scrollEffect": "none",
+      "accentColor": "#8f7cff",
+      "borderRadius": 0,
+      "shadow": "none"
+    },
+    "slides": [
+      {
+        "id": "slqc609orz5278",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#111018",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "link": "/",
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyf2r8qlap5278",
+            "type": "text",
+            "text": "*Free delivery* on orders over $50",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 28
+              },
+              "mobile": {
+                "x": 0,
+                "y": 22
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14,
+                "mobile": 12
+              },
+              "letterSpacing": 1,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 0,
+                "duration": 500,
+                "easing": "easeOut"
+              },
+              "out": {
+                "effect": "slideUp",
+                "duration": 300,
+                "easing": "easeIn"
+              }
+            },
+            "highlight": {
+              "style": "color",
+              "color": "#f5c26b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sl7uu6bl7m5278",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#111018",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "link": "/",
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lyx5fmy5mz5278",
+            "type": "text",
+            "text": "New: the *winter collection* is here",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 28
+              },
+              "mobile": {
+                "x": 0,
+                "y": 22
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14,
+                "mobile": 12
+              },
+              "letterSpacing": 1,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 0,
+                "duration": 500,
+                "easing": "easeOut"
+              },
+              "out": {
+                "effect": "slideUp",
+                "duration": 300,
+                "easing": "easeIn"
+              }
+            },
+            "highlight": {
+              "style": "color",
+              "color": "#f5c26b"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sl5pq9s8q55278",
+        "hidden": false,
+        "background": {
+          "kind": "color",
+          "color": "#111018",
+          "fit": "cover",
+          "position": "center",
+          "kenBurns": "none",
+          "overlayOpacity": 0,
+          "blur": 0
+        },
+        "link": "/",
+        "newTab": false,
+        "layers": [
+          {
+            "id": "lybdn65hwj5278",
+            "type": "text",
+            "text": "Easy returns within *30 days*",
+            "position": {
+              "desktop": {
+                "x": 0,
+                "y": 28
+              },
+              "mobile": {
+                "x": 0,
+                "y": 22
+              }
+            },
+            "size": {
+              "desktop": {
+                "w": 100
+              }
+            },
+            "style": {
+              "fontSize": {
+                "desktop": 14,
+                "mobile": 12
+              },
+              "letterSpacing": 1,
+              "textAlign": {
+                "desktop": "center"
+              },
+              "color": "#ffffff"
+            },
+            "animation": {
+              "in": {
+                "effect": "slideUp",
+                "delay": 0,
+                "duration": 500,
+                "easing": "easeOut"
+              },
+              "out": {
+                "effect": "slideUp",
+                "duration": 300,
+                "easing": "easeIn"
+              }
+            },
+            "highlight": {
+              "style": "color",
+              "color": "#f5c26b"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
