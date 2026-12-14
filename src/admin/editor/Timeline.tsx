@@ -39,16 +39,16 @@ export function Timeline({ doc, slide, selectedLayerId, onSelect, change, playin
 	const pct = (ms: number) => `${Math.min(100, (ms / total) * 100)}%`;
 	const ticks = Array.from({ length: Math.floor(total / 1000) + 1 }, (_, i) => i);
 
-	return <section className="mdsc-ed-timeline" aria-label={__('Timeline', 'merck-digital-scene-slider')}>
+	return <section className="mdsc-ed-timeline" aria-label={__('Timeline', 'merck-del-moro-scene-slider')}>
 		<div className="mdsc-ed-tl-head">
-			<span>{__('Timeline', 'merck-digital-scene-slider')}</span>
+			<span>{__('Timeline', 'merck-del-moro-scene-slider')}</span>
 			<div className="mdsc-ed-tl-ruler" ref={track}>
 				{ticks.map((second) => <span key={second} style={{ left: pct(second * 1000) }}>{second}s</span>)}
 				{playing && <i key={replay} className="mdsc-ed-playhead" style={{ '--mdsc-tl-ms': `${total}ms` } as CSSProperties} />}
 			</div>
 		</div>
 		<div className="mdsc-ed-tl-rows">
-			{slide.layers.length === 0 && <p className="mdsc-ed-tl-empty">{__('This slide has no layers yet.', 'merck-digital-scene-slider')}</p>}
+			{slide.layers.length === 0 && <p className="mdsc-ed-tl-empty">{__('This slide has no layers yet.', 'merck-del-moro-scene-slider')}</p>}
 			{/* The layer list's order: front first, each group followed by its own layers. */}
 			{[...topLayers(slide)].reverse().flatMap((layer) => [layer, ...(layer.type === 'group' ? [...groupChildren(slide, layer.id)].reverse() : [])]).map((layer) => {
 				const input = layer.animation?.in;
@@ -59,13 +59,13 @@ export function Timeline({ doc, slide, selectedLayerId, onSelect, change, playin
 					<span className="mdsc-ed-tl-name" title={name}>{name}</span>
 					<div className="mdsc-ed-tl-track">
 						{input
-							? <span className="mdsc-ed-tl-bar" style={{ left: pct(start), width: `max(6px, ${pct(length)})` }} onPointerDown={(event) => begin(event, layer, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} title={sprintf(__('%1$s · starts at %2$d ms · lasts %3$d ms', 'merck-digital-scene-slider'), input.effect ?? '', start, length)}>
+							? <span className="mdsc-ed-tl-bar" style={{ left: pct(start), width: `max(6px, ${pct(length)})` }} onPointerDown={(event) => begin(event, layer, 'move')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} title={sprintf(__('%1$s · starts at %2$d ms · lasts %3$d ms', 'merck-del-moro-scene-slider'), input.effect ?? '', start, length)}>
 								<small>{input.effect}</small>
-								<i className="mdsc-ed-tl-handle" onPointerDown={(event) => begin(event, layer, 'end')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} aria-label={__('Drag to change the length', 'merck-digital-scene-slider')} />
+								<i className="mdsc-ed-tl-handle" onPointerDown={(event) => begin(event, layer, 'end')} onPointerMove={move} onPointerUp={end} onPointerCancel={end} aria-label={__('Drag to change the length', 'merck-del-moro-scene-slider')} />
 							</span>
-							: <span className="mdsc-ed-tl-static" title={__('No entrance: shown from the start', 'merck-digital-scene-slider')} />}
-						{layer.animation?.loop && <span className="mdsc-ed-tl-loop" style={{ left: pct(start + length) }} title={sprintf(__('Loop: %s', 'merck-digital-scene-slider'), layer.animation.loop.effect ?? '')} />}
-						{(layer.animation?.steps ?? []).map((step, i) => <span key={i} className="mdsc-ed-tl-step" style={{ left: pct(step.at), width: pct(step.duration ?? 600) }} title={sprintf(__('Step %1$d at %2$d ms', 'merck-digital-scene-slider'), i + 1, step.at)} />)}
+							: <span className="mdsc-ed-tl-static" title={__('No entrance: shown from the start', 'merck-del-moro-scene-slider')} />}
+						{layer.animation?.loop && <span className="mdsc-ed-tl-loop" style={{ left: pct(start + length) }} title={sprintf(__('Loop: %s', 'merck-del-moro-scene-slider'), layer.animation.loop.effect ?? '')} />}
+						{(layer.animation?.steps ?? []).map((step, i) => <span key={i} className="mdsc-ed-tl-step" style={{ left: pct(step.at), width: pct(step.duration ?? 600) }} title={sprintf(__('Step %1$d at %2$d ms', 'merck-del-moro-scene-slider'), i + 1, step.at)} />)}
 					</div>
 				</div>;
 			})}

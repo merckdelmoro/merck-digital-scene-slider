@@ -1,4 +1,4 @@
-// Builds merck-digital-scene-slider.zip with only the files WordPress runs: no sources (src/), build tools
+// Builds merck-del-moro-scene-slider.zip with only the files WordPress runs: no sources (src/), build tools
 // or other development files. The sources are public in the repository linked from readme.txt.
 // `npm run plugin-zip` runs the build first, then this script.
 //
@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 import AdmZip from 'adm-zip';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SLUG = 'merck-digital-scene-slider';
+const SLUG = 'merck-del-moro-scene-slider';
 const OUT = path.join(ROOT, `${SLUG}.zip`);
 
 /** Files and folders shipped in the plugin. */
 const INCLUDE = [
-	'merck-digital-scene-slider.php',
+	'merck-del-moro-scene-slider.php',
 	'uninstall.php',
 	'readme.txt',
 	'LICENSE.txt',
@@ -28,7 +28,7 @@ const INCLUDE = [
 const SKIP = [/(^|\/)node_modules(\/|$)/, /(^|\/)\.[^/]+$/, /(^|\/)Thumbs\.db$/i, /\.map$/i, /\.log$/i];
 
 /** These must exist, or the zip would not work. */
-const REQUIRED = ['merck-digital-scene-slider.php', 'readme.txt', 'build/player/index.js', 'build/admin/index.js', 'build/block/index.js', 'build/block/block.json'];
+const REQUIRED = ['merck-del-moro-scene-slider.php', 'readme.txt', 'build/player/index.js', 'build/admin/index.js', 'build/block/index.js', 'build/block/block.json'];
 
 const missing = REQUIRED.filter((file) => !fs.existsSync(path.join(ROOT, file)));
 if (missing.length) {

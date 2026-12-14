@@ -1,5 +1,5 @@
 {
-  "format": "merck-digital-scene-slider",
+  "format": "merck-del-moro-scene-slider",
   "version": 1,
   "name": "Summer sale promo",
   "document": {
@@ -108,7 +108,7 @@
             "id": "ly4781ne2n4kfi",
             "type": "image",
             "label": "Orb",
-            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "src": "/wp-content/plugins/merck-del-moro-scene-slider/assets/images/orb.svg",
             "alt": "",
             "position": {
               "desktop": {

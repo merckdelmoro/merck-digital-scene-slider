@@ -56,7 +56,7 @@ export function Edit({ attributes, setAttributes }: { attributes: { sliderId?: n
 
 	const refresh = (force = false) => {
 		setOptionsError('');
-		loadOptions(force).then(setOptions, (err: { message?: string }) => setOptionsError(err?.message || __('The sliders could not be loaded.', 'merck-digital-scene-slider')));
+		loadOptions(force).then(setOptions, (err: { message?: string }) => setOptionsError(err?.message || __('The sliders could not be loaded.', 'merck-del-moro-scene-slider')));
 	};
 	useEffect(() => { refresh(); }, []);
 	useEffect(() => {
@@ -66,24 +66,24 @@ export function Edit({ attributes, setAttributes }: { attributes: { sliderId?: n
 		let live = true;
 		apiFetch<{ slider: Full }>({ path: `/mdscene/v1/sliders/${sliderId}` }).then(
 			(result) => { if (live) setSlider(result.slider); },
-			(err: { message?: string; code?: string }) => { if (live) setSliderError(err?.code === 'mdscene_not_found' ? __('This slider no longer exists. Choose another one.', 'merck-digital-scene-slider') : err?.message || __('The slider could not be loaded.', 'merck-digital-scene-slider')); },
+			(err: { message?: string; code?: string }) => { if (live) setSliderError(err?.code === 'mdscene_not_found' ? __('This slider no longer exists. Choose another one.', 'merck-del-moro-scene-slider') : err?.message || __('The slider could not be loaded.', 'merck-del-moro-scene-slider')); },
 		);
 		return () => { live = false; };
 	}, [sliderId]);
 
 	const choices = [
-		{ value: '0', label: __('— Choose a slider —', 'merck-digital-scene-slider') },
-		...(options ?? []).map((item) => ({ value: String(item.id), label: item.status === 'published' ? item.name : sprintf(__('%s (draft)', 'merck-digital-scene-slider'), item.name) })),
+		{ value: '0', label: __('— Choose a slider —', 'merck-del-moro-scene-slider') },
+		...(options ?? []).map((item) => ({ value: String(item.id), label: item.status === 'published' ? item.name : sprintf(__('%s (draft)', 'merck-del-moro-scene-slider'), item.name) })),
 	];
-	const picker = <SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label={__('Slider', 'merck-digital-scene-slider')} value={String(sliderId)} options={choices} onChange={(value: string) => setAttributes({ sliderId: Number(value) || 0 })} />;
+	const picker = <SelectControl __nextHasNoMarginBottom __next40pxDefaultSize label={__('Slider', 'merck-del-moro-scene-slider')} value={String(sliderId)} options={choices} onChange={(value: string) => setAttributes({ sliderId: Number(value) || 0 })} />;
 
 	const sidebar = <InspectorControls>
-		<PanelBody title={__('Slider', 'merck-digital-scene-slider')}>
+		<PanelBody title={__('Slider', 'merck-del-moro-scene-slider')}>
 			{options ? picker : optionsError ? <Notice status="warning" isDismissible={false}>{optionsError}</Notice> : <Spinner />}
-			{sliderId > 0 && <p className="mdsc-block-shortcode">{__('Shortcode:', 'merck-digital-scene-slider')} <code>[mdscene id="{sliderId}"]</code></p>}
+			{sliderId > 0 && <p className="mdsc-block-shortcode">{__('Shortcode:', 'merck-del-moro-scene-slider')} <code>[mdscene id="{sliderId}"]</code></p>}
 			<div className="mdsc-block-links">
-				{sliderId > 0 && editUrl(sliderId) && <ExternalLink href={editUrl(sliderId)}>{__('Edit this slider', 'merck-digital-scene-slider')}</ExternalLink>}
-				{env.adminUrl && <ExternalLink href={env.adminUrl}>{__('Manage sliders', 'merck-digital-scene-slider')}</ExternalLink>}
+				{sliderId > 0 && editUrl(sliderId) && <ExternalLink href={editUrl(sliderId)}>{__('Edit this slider', 'merck-del-moro-scene-slider')}</ExternalLink>}
+				{env.adminUrl && <ExternalLink href={env.adminUrl}>{__('Manage sliders', 'merck-del-moro-scene-slider')}</ExternalLink>}
 			</div>
 		</PanelBody>
 	</InspectorControls>;
@@ -91,18 +91,18 @@ export function Edit({ attributes, setAttributes }: { attributes: { sliderId?: n
 	if (!sliderId) {
 		return <div {...blockProps}>
 			{sidebar}
-			<Placeholder icon={<BlockIcon />} label={__('Merck Digital - Scene Slider', 'merck-digital-scene-slider')} instructions={__('Choose a slider to show here. Make and edit sliders in Scene Slider › Sliders.', 'merck-digital-scene-slider')} className="mdsc-block-placeholder">
+			<Placeholder icon={<BlockIcon />} label={__('Merck Del Moro - Scene Slider', 'merck-del-moro-scene-slider')} instructions={__('Choose a slider to show here. Make and edit sliders in Scene Slider › Sliders.', 'merck-del-moro-scene-slider')} className="mdsc-block-placeholder">
 				{options === null && !optionsError && <Spinner />}
 				{optionsError && <div className="mdsc-block-manual">
 					<Notice status="warning" isDismissible={false}>{optionsError}</Notice>
-					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={__('Slider id', 'merck-digital-scene-slider')} type="number" min={1} value={manualId} onChange={(value: string) => setManualId(value)} />
-					<Button variant="primary" disabled={!(Number(manualId) > 0)} onClick={() => setAttributes({ sliderId: Number(manualId) })}>{__('Use this slider', 'merck-digital-scene-slider')}</Button>
+					<TextControl __nextHasNoMarginBottom __next40pxDefaultSize label={__('Slider id', 'merck-del-moro-scene-slider')} type="number" min={1} value={manualId} onChange={(value: string) => setManualId(value)} />
+					<Button variant="primary" disabled={!(Number(manualId) > 0)} onClick={() => setAttributes({ sliderId: Number(manualId) })}>{__('Use this slider', 'merck-del-moro-scene-slider')}</Button>
 				</div>}
 				{options && options.length > 0 && <div className="mdsc-block-pick">{picker}</div>}
-				{options && options.length === 0 && <p className="mdsc-block-empty">{__('You have no sliders yet.', 'merck-digital-scene-slider')}</p>}
+				{options && options.length === 0 && <p className="mdsc-block-empty">{__('You have no sliders yet.', 'merck-del-moro-scene-slider')}</p>}
 				{options && <div className="mdsc-block-actions">
-					{newUrl() && <Button variant={options.length ? 'secondary' : 'primary'} href={newUrl()} target="_blank" rel="noreferrer">{__('Create a slider', 'merck-digital-scene-slider')}</Button>}
-					<Button variant="tertiary" onClick={() => refresh(true)}>{__('Refresh the list', 'merck-digital-scene-slider')}</Button>
+					{newUrl() && <Button variant={options.length ? 'secondary' : 'primary'} href={newUrl()} target="_blank" rel="noreferrer">{__('Create a slider', 'merck-del-moro-scene-slider')}</Button>}
+					<Button variant="tertiary" onClick={() => refresh(true)}>{__('Refresh the list', 'merck-del-moro-scene-slider')}</Button>
 				</div>}
 			</Placeholder>
 		</div>;
@@ -113,19 +113,19 @@ export function Edit({ attributes, setAttributes }: { attributes: { sliderId?: n
 		{sidebar}
 		<BlockControls>
 			<ToolbarGroup>
-				<ToolbarButton onClick={() => setAttributes({ sliderId: 0 })}>{__('Replace', 'merck-digital-scene-slider')}</ToolbarButton>
-				{editUrl(sliderId) && <ToolbarButton onClick={() => window.open(editUrl(sliderId), '_blank', 'noopener')}>{__('Edit slider', 'merck-digital-scene-slider')}</ToolbarButton>}
+				<ToolbarButton onClick={() => setAttributes({ sliderId: 0 })}>{__('Replace', 'merck-del-moro-scene-slider')}</ToolbarButton>
+				{editUrl(sliderId) && <ToolbarButton onClick={() => window.open(editUrl(sliderId), '_blank', 'noopener')}>{__('Edit slider', 'merck-del-moro-scene-slider')}</ToolbarButton>}
 			</ToolbarGroup>
 		</BlockControls>
 		{sliderError
-			? <Placeholder icon={<BlockIcon />} label={__('Merck Digital - Scene Slider', 'merck-digital-scene-slider')} instructions={sliderError}>
+			? <Placeholder icon={<BlockIcon />} label={__('Merck Del Moro - Scene Slider', 'merck-del-moro-scene-slider')} instructions={sliderError}>
 				{options ? <div className="mdsc-block-pick">{picker}</div> : null}
 			</Placeholder>
 			: !doc
 				? <div className="mdsc-block-loading"><Spinner /></div>
 				: <div className="mdsc-block-frame">
 					<Preview doc={doc} label={slider!.name} />
-					{slider!.status !== 'published' && <span className="mdsc-block-badge">{__('Draft: visitors see nothing here until it is published', 'merck-digital-scene-slider')}</span>}
+					{slider!.status !== 'published' && <span className="mdsc-block-badge">{__('Draft: visitors see nothing here until it is published', 'merck-del-moro-scene-slider')}</span>}
 				</div>}
 	</div>;
 }

@@ -19,7 +19,7 @@
  *
  * Every document goes through MDScene_Schema::parse() before it is stored.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -163,7 +163,7 @@ class MDScene_Rest {
 		if ( current_user_can( MDScene_Plugin::capability() ) ) {
 			return true;
 		}
-		return new WP_Error( 'mdscene_forbidden', __( 'You are not allowed to manage sliders.', 'merck-digital-scene-slider' ), array( 'status' => rest_authorization_required_code() ) );
+		return new WP_Error( 'mdscene_forbidden', __( 'You are not allowed to manage sliders.', 'merck-del-moro-scene-slider' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -176,7 +176,7 @@ class MDScene_Rest {
 		$name = trim( sanitize_text_field( (string) $value ) );
 		$name = mb_substr( str_replace( array( '<', '>' ), '', $name ), 0, 120 );
 		if ( '' === $name ) {
-			return new WP_Error( 'mdscene_name', __( 'Give the slider a name.', 'merck-digital-scene-slider' ), array( 'status' => 400 ) );
+			return new WP_Error( 'mdscene_name', __( 'Give the slider a name.', 'merck-del-moro-scene-slider' ), array( 'status' => 400 ) );
 		}
 		return $name;
 	}
@@ -192,7 +192,7 @@ class MDScene_Rest {
 			'path'    => '',
 			'message' => '',
 		);
-		$message = $first['message'] ? ( $first['path'] ? $first['path'] . ': ' : '' ) . $first['message'] : __( 'The slider is not valid.', 'merck-digital-scene-slider' );
+		$message = $first['message'] ? ( $first['path'] ? $first['path'] . ': ' : '' ) . $first['message'] : __( 'The slider is not valid.', 'merck-del-moro-scene-slider' );
 		return new WP_Error(
 			'mdscene_invalid',
 			$message,
@@ -209,7 +209,7 @@ class MDScene_Rest {
 	 * @return WP_Error
 	 */
 	private static function missing() {
-		return new WP_Error( 'mdscene_not_found', __( 'This slider no longer exists.', 'merck-digital-scene-slider' ), array( 'status' => 404 ) );
+		return new WP_Error( 'mdscene_not_found', __( 'This slider no longer exists.', 'merck-del-moro-scene-slider' ), array( 'status' => 404 ) );
 	}
 
 	/**
@@ -266,7 +266,7 @@ class MDScene_Rest {
 		}
 		$id = MDScene_Repository::create( $name, $parsed['document'] );
 		if ( ! $id ) {
-			return new WP_Error( 'mdscene_db', __( 'The slider could not be saved. Please try again.', 'merck-digital-scene-slider' ), array( 'status' => 500 ) );
+			return new WP_Error( 'mdscene_db', __( 'The slider could not be saved. Please try again.', 'merck-del-moro-scene-slider' ), array( 'status' => 500 ) );
 		}
 		/**
 		 * Fires after a slider is created.
@@ -337,7 +337,7 @@ class MDScene_Rest {
 		if ( ! $written ) {
 			return new WP_Error(
 				'mdscene_conflict',
-				__( 'Someone else saved this slider while you were editing.', 'merck-digital-scene-slider' ),
+				__( 'Someone else saved this slider while you were editing.', 'merck-del-moro-scene-slider' ),
 				array(
 					'status'       => 409,
 					'draftVersion' => (int) $current['draft_version'],
@@ -417,10 +417,10 @@ class MDScene_Rest {
 			return self::invalid( $parsed['issues'] );
 		}
 		/* translators: %s: the name of the slider that was copied. */
-		$name = mb_substr( sprintf( __( '%s (copy)', 'merck-digital-scene-slider' ), $row['name'] ), 0, 120 );
+		$name = mb_substr( sprintf( __( '%s (copy)', 'merck-del-moro-scene-slider' ), $row['name'] ), 0, 120 );
 		$id   = MDScene_Repository::create( $name, $parsed['document'] );
 		if ( ! $id ) {
-			return new WP_Error( 'mdscene_db', __( 'The slider could not be copied. Please try again.', 'merck-digital-scene-slider' ), array( 'status' => 500 ) );
+			return new WP_Error( 'mdscene_db', __( 'The slider could not be copied. Please try again.', 'merck-del-moro-scene-slider' ), array( 'status' => 500 ) );
 		}
 		$response = rest_ensure_response( array( 'slider' => MDScene_Repository::to_api( MDScene_Repository::find( $id ) ) ) );
 		$response->set_status( 201 );

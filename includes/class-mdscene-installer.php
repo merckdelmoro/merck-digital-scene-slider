@@ -7,7 +7,7 @@
  * the check also runs on every admin request, which costs one cached option read). On multisite,
  * a network activation installs the table on every site, and sites created later get it too.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

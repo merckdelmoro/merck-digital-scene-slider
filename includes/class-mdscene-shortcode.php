@@ -5,7 +5,7 @@
  * It prints the same markup as the block and the Elementor widget (MDScene_Renderer), so
  * the three can be mixed on one page.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

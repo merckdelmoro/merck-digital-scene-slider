@@ -1,4 +1,4 @@
-// The "Merck Digital - Scene Slider" block (mdscene/slider). Its settings are in block.json; it is a
+// The "Merck Del Moro - Scene Slider" block (mdscene/slider). Its settings are in block.json; it is a
 // dynamic block, so it saves nothing but its attributes and the server draws it.
 import { registerBlockType, type BlockConfiguration } from '@wordpress/blocks';
 import metadata from './block.json';

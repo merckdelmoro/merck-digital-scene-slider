@@ -5,7 +5,7 @@
  *
  * phpcs:disable WordPress.DB.DirectDatabaseQuery -- A search across post content and Elementor data; WP_Query cannot search post meta values with LIKE efficiently. Admin only.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -52,7 +52,7 @@ class MDScene_Usage {
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT p.ID, p.post_title, p.post_type, p.post_status, m.meta_value FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = '_elementor_data' AND m.meta_value LIKE %s AND p.post_type <> 'revision' AND p.post_status IN ({$in}) LIMIT 400", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $in holds only placeholders.
-				array_merge( array( '%' . $wpdb->esc_like( 'merck-digital-scene-slider' ) . '%' ), $statuses )
+				array_merge( array( '%' . $wpdb->esc_like( 'merck-del-moro-scene-slider' ) . '%' ), $statuses )
 			)
 		);
 		foreach ( (array) $rows as $row ) {
@@ -73,7 +73,7 @@ class MDScene_Usage {
 	 * @return array
 	 */
 	private static function entry( $post, $via ) {
-		$title = '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'merck-digital-scene-slider' );
+		$title = '' !== trim( $post->post_title ) ? $post->post_title : __( '(no title)', 'merck-del-moro-scene-slider' );
 		return array(
 			'id'      => (int) $post->ID,
 			'title'   => wp_strip_all_tags( $title ),

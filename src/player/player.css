@@ -1,4 +1,4 @@
-/* Merck Digital - Scene Slider: the slider module on the site, in the block editor and in the admin builder.
+/* Merck Del Moro - Scene Slider: the slider module on the site, in the block editor and in the admin builder.
    Every rule is scoped to .mdsc* classes, so it never styles the theme or other plugins.
    The module is a size container (`mdsc`): the per-screen-size rules built by src/shared/css.ts
    react to the module's own width (the window, a narrow column, or the editor's device frame).

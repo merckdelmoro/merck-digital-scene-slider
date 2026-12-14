@@ -1,5 +1,5 @@
 {
-  "format": "merck-digital-scene-slider",
+  "format": "merck-del-moro-scene-slider",
   "version": 1,
   "name": "Product launch scene",
   "document": {
@@ -47,7 +47,7 @@
         "hidden": false,
         "background": {
           "kind": "image",
-          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "image": "/wp-content/plugins/merck-del-moro-scene-slider/assets/images/aurora.svg",
           "imageAlt": "",
           "fit": "cover",
           "position": "center",
@@ -232,7 +232,7 @@
             "id": "lysnzy0l6g5da6",
             "type": "image",
             "label": "Orb",
-            "src": "/wp-content/plugins/merck-digital-scene-slider/assets/images/orb.svg",
+            "src": "/wp-content/plugins/merck-del-moro-scene-slider/assets/images/orb.svg",
             "alt": "",
             "position": {
               "desktop": {

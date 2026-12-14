@@ -1,9 +1,9 @@
 <?php
 /**
- * Elementor integration: registers the "Merck Digital - Scene Slider" widget when Elementor is active.
+ * Elementor integration: registers the "Merck Del Moro - Scene Slider" widget when Elementor is active.
  * Nothing here runs, and no Elementor class is referenced, without Elementor.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -49,7 +49,7 @@ class MDScene_Elementor {
 		$elements_manager->add_category(
 			'mdscene',
 			array(
-				'title' => esc_html__( 'Scene Slider', 'merck-digital-scene-slider' ),
+				'title' => esc_html__( 'Scene Slider', 'merck-del-moro-scene-slider' ),
 				'icon'  => 'eicon-slider-push',
 			)
 		);

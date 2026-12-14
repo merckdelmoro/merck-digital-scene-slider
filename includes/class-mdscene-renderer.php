@@ -8,7 +8,7 @@
  * The markup holds no content of the slider, only its published document as a JSON attribute
  * (escaped) and a placeholder at the slider's size, so the page does not jump while it loads.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -82,19 +82,19 @@ class MDScene_Renderer {
 	 */
 	public static function labels() {
 		return array(
-			'region'   => __( 'Slider', 'merck-digital-scene-slider' ),
+			'region'   => __( 'Slider', 'merck-del-moro-scene-slider' ),
 			/* translators: 1: slide number, 2: number of slides. */
-			'slide'    => __( '%1$d of %2$d', 'merck-digital-scene-slider' ),
-			'previous' => __( 'Previous slide', 'merck-digital-scene-slider' ),
-			'next'     => __( 'Next slide', 'merck-digital-scene-slider' ),
+			'slide'    => __( '%1$d of %2$d', 'merck-del-moro-scene-slider' ),
+			'previous' => __( 'Previous slide', 'merck-del-moro-scene-slider' ),
+			'next'     => __( 'Next slide', 'merck-del-moro-scene-slider' ),
 			/* translators: %1$d: slide number. */
-			'goTo'     => __( 'Go to slide %1$d', 'merck-digital-scene-slider' ),
+			'goTo'     => __( 'Go to slide %1$d', 'merck-del-moro-scene-slider' ),
 			/* translators: %1$d: slide number. */
-			'show'     => __( 'Show slide %1$d', 'merck-digital-scene-slider' ),
-			'pause'    => __( 'Pause the slideshow', 'merck-digital-scene-slider' ),
-			'play'     => __( 'Play the slideshow', 'merck-digital-scene-slider' ),
-			'image'    => __( 'Image', 'merck-digital-scene-slider' ),
-			'empty'    => __( 'This slider has no slides.', 'merck-digital-scene-slider' ),
+			'show'     => __( 'Show slide %1$d', 'merck-del-moro-scene-slider' ),
+			'pause'    => __( 'Pause the slideshow', 'merck-del-moro-scene-slider' ),
+			'play'     => __( 'Play the slideshow', 'merck-del-moro-scene-slider' ),
+			'image'    => __( 'Image', 'merck-del-moro-scene-slider' ),
+			'empty'    => __( 'This slider has no slides.', 'merck-del-moro-scene-slider' ),
 		);
 	}
 
@@ -108,7 +108,7 @@ class MDScene_Renderer {
 	public static function render( $id, $args = array() ) {
 		$id = absint( $id );
 		if ( ! $id ) {
-			return self::notice( __( 'Choose a slider to show here.', 'merck-digital-scene-slider' ) );
+			return self::notice( __( 'Choose a slider to show here.', 'merck-del-moro-scene-slider' ) );
 		}
 		$slider = MDScene_Repository::published( $id );
 		if ( ! $slider ) {
@@ -116,9 +116,9 @@ class MDScene_Renderer {
 			return self::notice(
 				$row
 					/* translators: %s: slider name. */
-					? sprintf( __( 'The slider "%s" is not published yet, so visitors see nothing here. Publish it in Scene Slider › Sliders.', 'merck-digital-scene-slider' ), $row['name'] )
+					? sprintf( __( 'The slider "%s" is not published yet, so visitors see nothing here. Publish it in Scene Slider › Sliders.', 'merck-del-moro-scene-slider' ), $row['name'] )
 					/* translators: %d: slider id. */
-					: sprintf( __( 'There is no slider with the id %d.', 'merck-digital-scene-slider' ), $id )
+					: sprintf( __( 'There is no slider with the id %d.', 'merck-del-moro-scene-slider' ), $id )
 			);
 		}
 
@@ -213,6 +213,6 @@ class MDScene_Renderer {
 			return '';
 		}
 		self::enqueue();
-		return '<div class="mdsc-notice" role="note"><strong>' . esc_html__( 'Merck Digital - Scene Slider', 'merck-digital-scene-slider' ) . ':</strong> ' . esc_html( $message ) . '</div>';
+		return '<div class="mdsc-notice" role="note"><strong>' . esc_html__( 'Merck Del Moro - Scene Slider', 'merck-del-moro-scene-slider' ) . ':</strong> ' . esc_html( $message ) . '</div>';
 	}
 }

@@ -1,4 +1,4 @@
-=== Merck Digital - Scene Slider ===
+=== Merck Del Moro - Scene Slider ===
 Contributors: merckdelmoro
 Donate link: https://paypal.me/MDelMoro
 Tags: slider, carousel, hero, slideshow, elementor
@@ -13,13 +13,13 @@ Visual slider, carousel and hero builder with layers, keyframe animations and de
 
 == Description ==
 
-Merck Digital - Scene Slider is a visual builder for sliders, carousels and hero scenes. Design on a real stage at desktop, laptop, tablet and phone sizes, animate every layer on a timeline, publish, and place the slider anywhere on your site.
+Merck Del Moro - Scene Slider is a visual builder for sliders, carousels and hero scenes. Design on a real stage at desktop, laptop, tablet and phone sizes, animate every layer on a timeline, publish, and place the slider anywhere on your site.
 
 = Three ways to place a slider, one result =
 
-* **Block editor**: add the *Merck Digital - Scene Slider* block and choose a slider.
+* **Block editor**: add the *Merck Del Moro - Scene Slider* block and choose a slider.
 * **Shortcode**: `[mdscene id="1"]`, in any post, page, widget or theme template.
-* **Elementor**: drag the *Merck Digital - Scene Slider* widget onto the page (when Elementor is active).
+* **Elementor**: drag the *Merck Del Moro - Scene Slider* widget onto the page (when Elementor is active).
 
 All three print the slider the same way and load the same small player only on pages that show a slider, so you can use them side by side on one page without conflicts.
 
@@ -50,11 +50,11 @@ All three print the slider the same way and load the same small player only on p
 
 = Privacy =
 
-Merck Digital - Scene Slider does not collect any data, set cookies, or contact any external service. Images and videos you add are loaded from the addresses you choose (usually your own media library).
+Merck Del Moro - Scene Slider does not collect any data, set cookies, or contact any external service. Images and videos you add are loaded from the addresses you choose (usually your own media library).
 
 == Installation ==
 
-1. Upload the `merck-digital-scene-slider` folder to `/wp-content/plugins/`, or install the plugin from **Plugins › Add New**.
+1. Upload the `merck-del-moro-scene-slider` folder to `/wp-content/plugins/`, or install the plugin from **Plugins › Add New**.
 2. Activate it. The plugin creates its database table on activation (on multisite, for every site when network-activated).
 3. Go to **Scene Slider › Add new**, pick a template and design your slider.
 4. Click **Publish**, then place it with the block, the shortcode or the Elementor widget.
@@ -103,7 +103,7 @@ Yes. `mdscene_slider_document` filters the published document (an object) and `m
 2. Starting a slider from one of the templates.
 3. The visual editor: slides and layers, the stage, the timeline and the inspector.
 4. Per-device editing: the same slide laid out for a phone.
-5. The Merck Digital - Scene Slider block in the block editor.
+5. The Merck Del Moro - Scene Slider block in the block editor.
 6. The Elementor widget.
 7. On the site: an announcement strip and a full-width hero.
 8. On the site: a card carousel and a testimonial slider.
@@ -117,7 +117,7 @@ Yes. `mdscene_slider_document` filters the published document (an object) and `m
 
 == Support the plugin ==
 
-Merck Digital - Scene Slider is free. If it saves you time, you can [buy me a coffee through PayPal](https://paypal.me/MDelMoro). Thank you!
+Merck Del Moro - Scene Slider is free. If it saves you time, you can [buy me a coffee through PayPal](https://paypal.me/MDelMoro). Thank you!
 
 == Changelog ==
 

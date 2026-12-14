@@ -2,7 +2,7 @@
 /**
  * Wires the plugin into WordPress.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

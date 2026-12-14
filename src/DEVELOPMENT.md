@@ -1,4 +1,4 @@
-# Merck Digital - Scene Slider
+# Merck Del Moro - Scene Slider
 
 A visual slider, carousel and hero builder for WordPress. Sliders are designed in a full-screen editor under **Scene Slider › Sliders** and placed with a **block**, a **shortcode** (`[mdscene id="1"]`) or an **Elementor widget**. All three print the slider through the same PHP renderer and the same front-end player, so they never conflict, even on one page.
 
@@ -15,13 +15,13 @@ npm install
 npm run build        # production build into build/
 npm run start        # watch mode while developing
 npm run typecheck    # TypeScript check (the build itself does not type-check)
-npm run plugin-zip   # build, then pack merck-digital-scene-slider.zip from the INCLUDE list in tools/plugin-zip.mjs
+npm run plugin-zip   # build, then pack merck-del-moro-scene-slider.zip from the INCLUDE list in tools/plugin-zip.mjs
 ```
 
 Translations (needs [WP-CLI](https://wp-cli.org/)):
 
 ```bash
-npm run make-pot     # languages/merck-digital-scene-slider.pot, from the PHP and the built JS
+npm run make-pot     # languages/merck-del-moro-scene-slider.pot, from the PHP and the built JS
 npm run make-json    # JSON files for the JS strings, after translating .po files
 ```
 
@@ -33,7 +33,7 @@ The JavaScript and CSS in `build/` are compiled from the TypeScript and CSS in `
 
 * `src/player/index.ts`: the slider player loaded on the site.
 * `src/admin/index.tsx`: the slider builder in the admin.
-* `src/block/index.tsx`: the Merck Digital - Scene Slider block.
+* `src/block/index.tsx`: the Merck Del Moro - Scene Slider block.
 
 The build is **not minified** (`optimization.minimize: false` in `webpack.config.js`, and `postcss.config.js` leaves out cssnano). The zip ships without `src/`, and `readme.txt` does not link to the repository (owner's decision). The WordPress.org review asked for public access to the sources, so expect that question again. `build/` stays human-readable to make reviews easier.
 
@@ -41,7 +41,7 @@ The build is **not minified** (`optimization.minimize: false` in `webpack.config
 
 `npm run plugin-zip` packs only what WordPress runs, from the `INCLUDE` list in `tools/plugin-zip.mjs`:
 
-* `merck-digital-scene-slider.php`, `uninstall.php`, `readme.txt`, `LICENSE.txt`
+* `merck-del-moro-scene-slider.php`, `uninstall.php`, `readme.txt`, `LICENSE.txt`
 * `includes/`, `assets/`, `build/`, `languages/`
 
 Everything else is never zipped: `src/`, `tools/`, `node_modules/`, `package.json`, `package-lock.json`, `webpack.config.js`, `postcss.config.js`, `tsconfig.json`, this file and `screenshots & logo/`. `.distignore` lists the same files for `wp dist-archive`.
@@ -49,7 +49,7 @@ Everything else is never zipped: `src/`, `tools/`, `node_modules/`, `package.jso
 ## Layout
 
 ```
-merck-digital-scene-slider.php           plugin header, constants, activation hooks
+merck-del-moro-scene-slider.php           plugin header, constants, activation hooks
 uninstall.php                   removes data only when the "remove all data" setting is on
 includes/
   class-mdscene-plugin.php       bootstrap: hooks, capability, settings
@@ -129,13 +129,13 @@ All routes need the `mdscene_capability` (default `edit_pages`).
 
 * **Block** (`mdscene/slider`): dynamic, saves only `sliderId`; its editor preview uses the shared renderer in editing mode (still, no timers).
 * **Shortcode** (`[mdscene]`): the same renderer.
-* **Elementor widget** (`merck-digital-scene-slider`): registered only after `elementor/loaded`; it depends on the same `mdscene-player` handles and marks itself dynamic, so Elementor never caches stale markup. The REST API clears Elementor's element cache for posts that use a slider when it is published.
+* **Elementor widget** (`merck-del-moro-scene-slider`): registered only after `elementor/loaded`; it depends on the same `mdscene-player` handles and marks itself dynamic, so Elementor never caches stale markup. The REST API clears Elementor's element cache for posts that use a slider when it is published.
 
 All CSS is scoped under `.mdsc` (front end) and the builder screens (admin), and all PHP symbols use the `MDScene_` / `MDSCENE_` / `mdscene_` prefixes.
 
 ## Release checklist
 
-1. Bump the version in `merck-digital-scene-slider.php` (header and `MDSCENE_VERSION`), `readme.txt` (`Stable tag`, changelog), `package.json` and `src/block/block.json`.
+1. Bump the version in `merck-del-moro-scene-slider.php` (header and `MDSCENE_VERSION`), `readme.txt` (`Stable tag`, changelog), `package.json` and `src/block/block.json`.
 2. Set `Tested up to` in `readme.txt` to the current WordPress version.
 3. `npm run build`, `npm run make-pot`, then test with the [Plugin Check](https://wordpress.org/plugins/plugin-check/) plugin.
 4. `npm run plugin-zip` and upload. For SVN, put the zip's contents (not this whole folder) in trunk and tag: see "What goes into the plugin zip" above.

@@ -40,15 +40,15 @@ type Loaded = { doc: SliderDocument; version: number; name: string; status: 'dra
  */
 type Screen = { id: Breakpoint; label: string; width: number; height?: number; icon: typeof Monitor };
 const DEVICES = (): Screen[] => [
-	{ id: 'desktop', label: __('Desktop', 'merck-digital-scene-slider'), width: 1440, icon: Monitor },
-	{ id: 'laptop', label: __('Laptop', 'merck-digital-scene-slider'), width: 1200, icon: Laptop },
-	{ id: 'tablet', label: __('Tablet', 'merck-digital-scene-slider'), width: 820, height: 1180, icon: Tablet },
-	{ id: 'mobile', label: __('Phone', 'merck-digital-scene-slider'), width: 390, height: 844, icon: Smartphone },
+	{ id: 'desktop', label: __('Desktop', 'merck-del-moro-scene-slider'), width: 1440, icon: Monitor },
+	{ id: 'laptop', label: __('Laptop', 'merck-del-moro-scene-slider'), width: 1200, icon: Laptop },
+	{ id: 'tablet', label: __('Tablet', 'merck-del-moro-scene-slider'), width: 820, height: 1180, icon: Tablet },
+	{ id: 'mobile', label: __('Phone', 'merck-del-moro-scene-slider'), width: 390, height: 844, icon: Smartphone },
 ];
-const SIZE_NAME = (): Record<Breakpoint, string> => ({ desktop: __('desktop', 'merck-digital-scene-slider'), laptop: __('laptop', 'merck-digital-scene-slider'), tablet: __('tablet', 'merck-digital-scene-slider'), mobile: __('phone', 'merck-digital-scene-slider') });
+const SIZE_NAME = (): Record<Breakpoint, string> => ({ desktop: __('desktop', 'merck-del-moro-scene-slider'), laptop: __('laptop', 'merck-del-moro-scene-slider'), tablet: __('tablet', 'merck-del-moro-scene-slider'), mobile: __('phone', 'merck-del-moro-scene-slider') });
 const LAYER_BUTTONS = (): { type: LayerType; label: string; icon: typeof Heading }[] => [
-	{ type: 'heading', label: __('Heading', 'merck-digital-scene-slider'), icon: Heading }, { type: 'text', label: __('Text', 'merck-digital-scene-slider'), icon: Pilcrow }, { type: 'button', label: __('Button', 'merck-digital-scene-slider'), icon: MousePointerClick },
-	{ type: 'image', label: __('Image', 'merck-digital-scene-slider'), icon: ImageIcon }, { type: 'shape', label: __('Shape', 'merck-digital-scene-slider'), icon: Shapes }, { type: 'icon', label: __('Icon', 'merck-digital-scene-slider'), icon: Sparkles },
+	{ type: 'heading', label: __('Heading', 'merck-del-moro-scene-slider'), icon: Heading }, { type: 'text', label: __('Text', 'merck-del-moro-scene-slider'), icon: Pilcrow }, { type: 'button', label: __('Button', 'merck-del-moro-scene-slider'), icon: MousePointerClick },
+	{ type: 'image', label: __('Image', 'merck-del-moro-scene-slider'), icon: ImageIcon }, { type: 'shape', label: __('Shape', 'merck-del-moro-scene-slider'), icon: Shapes }, { type: 'icon', label: __('Icon', 'merck-del-moro-scene-slider'), icon: Sparkles },
 ];
 const LAYER_ICON: Record<LayerType, typeof Heading> = { heading: Heading, text: Pilcrow, button: MousePointerClick, image: ImageIcon, shape: Square, icon: Sparkles, group: GroupIcon };
 const GRID_STEPS = [0, 1, 2.5, 5];
@@ -98,13 +98,13 @@ export function Editor({ sliderId, onExit }: { sliderId: number; onExit: () => v
 	}, [sliderId]);
 	if (loadError) return <div className="mdsc-admin mdsc-ed mdsc-ed-center"><div className="mdsc-ed-card">
 		<CircleAlert size={28} aria-hidden="true" />
-		<h2>{__('Could not open the slider', 'merck-digital-scene-slider')}</h2><p>{loadError}</p>
-		<button type="button" className="mdsc-btn is-primary" onClick={onExit}><ArrowLeft size={15} aria-hidden="true" /> {__('Back to sliders', 'merck-digital-scene-slider')}</button>
+		<h2>{__('Could not open the slider', 'merck-del-moro-scene-slider')}</h2><p>{loadError}</p>
+		<button type="button" className="mdsc-btn is-primary" onClick={onExit}><ArrowLeft size={15} aria-hidden="true" /> {__('Back to sliders', 'merck-del-moro-scene-slider')}</button>
 	</div></div>;
 	if (!loaded) return <div className="mdsc-admin mdsc-ed mdsc-ed-loading" aria-busy="true">
 		<div className="mdsc-ed-top"><div className="mdsc-sk mdsc-sk-line" style={{ width: 220 }} /><div className="mdsc-sk mdsc-sk-line" style={{ width: 280 }} /><div className="mdsc-sk mdsc-sk-line" style={{ width: 160 }} /></div>
 		<div className="mdsc-ed-body"><div className="mdsc-ed-left"><div className="mdsc-sk mdsc-sk-block" /></div><div className="mdsc-ed-main"><div className="mdsc-sk mdsc-sk-stage"><Loader2 size={26} className="mdsc-spin" aria-hidden="true" /></div></div><div className="mdsc-ed-inspector"><div className="mdsc-sk mdsc-sk-block" /></div></div>
-		<span className="screen-reader-text">{__('Loading the slider…', 'merck-digital-scene-slider')}</span>
+		<span className="screen-reader-text">{__('Loading the slider…', 'merck-del-moro-scene-slider')}</span>
 	</div>;
 	return <Workspace sliderId={sliderId} initial={loaded} onExit={onExit} />;
 }
@@ -195,7 +195,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		setLayerId(next[next.length - 1] ?? null);
 		setTab(next.length ? 'layer' : 'slide');
 	};
-	const layerLimit = () => notify(sprintf(__('A slide holds up to %d layers.', 'merck-digital-scene-slider'), LIMITS.layersPerSlide), 'error');
+	const layerLimit = () => notify(sprintf(__('A slide holds up to %d layers.', 'merck-del-moro-scene-slider'), LIMITS.layersPerSlide), 'error');
 
 	// ---- Saving (autosave, version-checked) ----
 	const version = useRef(initial.version);
@@ -222,10 +222,10 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 				if (error.status === 409 && error.data?.document) {
 					version.current = error.data.draftVersion ?? version.current;
 					const keepMine = await confirmDialog({
-						title: __('Someone else saved this slider', 'merck-digital-scene-slider'),
-						message: <p>{__('Another person saved changes while you were editing. Keep your version (theirs is replaced), or load theirs (your changes since the last save are lost).', 'merck-digital-scene-slider')}</p>,
-						confirmLabel: __('Keep my version', 'merck-digital-scene-slider'),
-						cancelLabel: __('Load their version', 'merck-digital-scene-slider'),
+						title: __('Someone else saved this slider', 'merck-del-moro-scene-slider'),
+						message: <p>{__('Another person saved changes while you were editing. Keep your version (theirs is replaced), or load theirs (your changes since the last save are lost).', 'merck-del-moro-scene-slider')}</p>,
+						confirmLabel: __('Keep my version', 'merck-del-moro-scene-slider'),
+						cancelLabel: __('Load their version', 'merck-del-moro-scene-slider'),
 					});
 					if (keepMine) { inFlight.current = null; return saveNow(true); }
 					const theirs = error.data.document;
@@ -258,7 +258,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 
 	const exit = async () => {
 		if (latest.current !== savedDoc.current && !(await saveNow())) {
-			const leave = await confirmDialog({ title: __('Leave without saving?', 'merck-digital-scene-slider'), message: <p>{__('Your latest changes could not be saved.', 'merck-digital-scene-slider')}</p>, confirmLabel: __('Leave', 'merck-digital-scene-slider'), danger: true });
+			const leave = await confirmDialog({ title: __('Leave without saving?', 'merck-del-moro-scene-slider'), message: <p>{__('Your latest changes could not be saved.', 'merck-del-moro-scene-slider')}</p>, confirmLabel: __('Leave', 'merck-del-moro-scene-slider'), danger: true });
 			if (!leave) return;
 			savedDoc.current = latest.current;
 		}
@@ -272,7 +272,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 			if (!(await saveNow())) return;
 			const { slider } = await api.publish(sliderId);
 			setStatus(slider.status);
-			notify(__('Published: pages using this slider show the new version.', 'merck-digital-scene-slider'), 'success');
+			notify(__('Published: pages using this slider show the new version.', 'merck-del-moro-scene-slider'), 'success');
 		} catch (err) {
 			setSave({ kind: 'error', message: (err as Error).message });
 			notify((err as Error).message, 'error');
@@ -281,9 +281,9 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		}
 	};
 	const unpublish = async () => {
-		const ok = await confirmDialog({ title: __('Take this slider offline?', 'merck-digital-scene-slider'), message: <p>{__('Pages using it show nothing in its place until it is published again.', 'merck-digital-scene-slider')}</p>, confirmLabel: __('Unpublish', 'merck-digital-scene-slider') });
+		const ok = await confirmDialog({ title: __('Take this slider offline?', 'merck-del-moro-scene-slider'), message: <p>{__('Pages using it show nothing in its place until it is published again.', 'merck-del-moro-scene-slider')}</p>, confirmLabel: __('Unpublish', 'merck-del-moro-scene-slider') });
 		if (!ok) return;
-		try { const { slider } = await api.unpublish(sliderId); setStatus(slider.status); notify(__('Taken offline.', 'merck-digital-scene-slider')); } catch (err) { notify((err as Error).message, 'error'); }
+		try { const { slider } = await api.unpublish(sliderId); setStatus(slider.status); notify(__('Taken offline.', 'merck-del-moro-scene-slider')); } catch (err) { notify((err as Error).message, 'error'); }
 	};
 	const rename = async (next: string) => {
 		const clean = next.replace(/[<>]/g, '').trim().slice(0, 120);
@@ -321,7 +321,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		const target = slide?.layers.find((item) => item.id === id);
 		const kids = slide && isGroup(target) ? groupChildren(slide, id).length : 0;
 		if (kids) {
-			const ok = await confirmDialog({ title: __('Delete this group?', 'merck-digital-scene-slider'), message: <p>{sprintf(_n('Its %d layer is deleted too. Ungroup keeps the layers.', 'Its %d layers are deleted too. Ungroup keeps the layers.', kids, 'merck-digital-scene-slider'), kids)}</p>, confirmLabel: __('Delete', 'merck-digital-scene-slider'), danger: true });
+			const ok = await confirmDialog({ title: __('Delete this group?', 'merck-del-moro-scene-slider'), message: <p>{sprintf(_n('Its %d layer is deleted too. Ungroup keeps the layers.', 'Its %d layers are deleted too. Ungroup keeps the layers.', kids, 'merck-del-moro-scene-slider'), kids)}</p>, confirmLabel: __('Delete', 'merck-del-moro-scene-slider'), danger: true });
 			if (!ok) return;
 		}
 		change((current) => ({ ...current, slides: current.slides.map((item) => ({ ...item, layers: item.layers.filter((l) => l.id !== id && l.group !== id) })) }));
@@ -346,7 +346,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 	const groupSelection = () => {
 		if (!slide) return;
 		const ids = (picked.length ? picked : layerId ? [layerId] : []).filter((id) => { const item = slide.layers.find((l) => l.id === id); return item && !item.group && !isGroup(item); });
-		if (!ids.length) { notify(__('Pick layers that are not in a group yet (Ctrl-click to pick several).', 'merck-digital-scene-slider')); return; }
+		if (!ids.length) { notify(__('Pick layers that are not in a group yet (Ctrl-click to pick several).', 'merck-del-moro-scene-slider')); return; }
 		if (slide.layers.length >= LIMITS.layersPerSlide) { layerLimit(); return; }
 		const stage = stageEl();
 		const boxes = ids.map((id) => boxIn(stage, layerNode(id))).filter((item): item is Box => Boolean(item));
@@ -357,13 +357,13 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		if (!made) return;
 		change((current) => mapSlide(current, slide.id, () => made.slide));
 		selectLayer(made.groupId);
-		notify(sprintf(_n('Grouped %d layer. Double-click a layer on the stage to select it inside the group.', 'Grouped %d layers. Double-click a layer on the stage to select it inside the group.', ids.length, 'merck-digital-scene-slider'), ids.length), 'success');
+		notify(sprintf(_n('Grouped %d layer. Double-click a layer on the stage to select it inside the group.', 'Grouped %d layers. Double-click a layer on the stage to select it inside the group.', ids.length, 'merck-del-moro-scene-slider'), ids.length), 'success');
 	};
 	const ungroup = (id: string) => { if (!slide) return; const first = groupChildren(slide, id)[0]?.id ?? null; editSlide((item) => ungroupLayers(item, id)); selectLayer(first); };
 	const moveToGroup = (id: string, groupId: string | null) => editSlide((item) => setLayerGroup(item, id, groupId));
 
 	const addSlide = () => {
-		if (doc.slides.length >= LIMITS.slides) { notify(sprintf(__('A slider holds up to %d slides.', 'merck-digital-scene-slider'), LIMITS.slides), 'error'); return; }
+		if (doc.slides.length >= LIMITS.slides) { notify(sprintf(__('A slider holds up to %d slides.', 'merck-del-moro-scene-slider'), LIMITS.slides), 'error'); return; }
 		const made = createSlide();
 		// With a background for all slides, a new slide shows it rather than covering it.
 		const created = doc.settings.background ? { ...made, background: { kind: 'none' as const } } : made;
@@ -371,15 +371,15 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		setSlideId(created.id); setLayerId(null); setTab('slide');
 	};
 	const duplicateSlide = (id: string) => {
-		if (doc.slides.length >= LIMITS.slides) { notify(sprintf(__('A slider holds up to %d slides.', 'merck-digital-scene-slider'), LIMITS.slides), 'error'); return; }
+		if (doc.slides.length >= LIMITS.slides) { notify(sprintf(__('A slider holds up to %d slides.', 'merck-del-moro-scene-slider'), LIMITS.slides), 'error'); return; }
 		const at = doc.slides.findIndex((item) => item.id === id);
 		const copy = cloneSlide(doc.slides[at]);
 		change((current) => { const slides = [...current.slides]; slides.splice(at + 1, 0, copy); return { ...current, slides }; });
 		setSlideId(copy.id);
 	};
 	const deleteSlide = async (id: string) => {
-		if (doc.slides.length <= 1) { notify(__('A slider needs at least one slide.', 'merck-digital-scene-slider')); return; }
-		const ok = await confirmDialog({ title: __('Delete this slide?', 'merck-digital-scene-slider'), message: <p>{__('The slide and its layers are removed. Undo (Ctrl+Z) brings them back.', 'merck-digital-scene-slider')}</p>, confirmLabel: __('Delete slide', 'merck-digital-scene-slider'), danger: true });
+		if (doc.slides.length <= 1) { notify(__('A slider needs at least one slide.', 'merck-del-moro-scene-slider')); return; }
+		const ok = await confirmDialog({ title: __('Delete this slide?', 'merck-del-moro-scene-slider'), message: <p>{__('The slide and its layers are removed. Undo (Ctrl+Z) brings them back.', 'merck-del-moro-scene-slider')}</p>, confirmLabel: __('Delete slide', 'merck-del-moro-scene-slider'), danger: true });
 		if (ok) change((current) => ({ ...current, slides: current.slides.filter((item) => item.id !== id) }));
 	};
 
@@ -540,7 +540,7 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		{grid > 0 && <div className="mdsc-ed-grid" style={{ '--mdsc-ed-grid': `${grid}%` } as CSSProperties} />}
 		{guides.x !== null && <i className="mdsc-ed-guide is-v" style={{ left: `${guides.x}%` }} />}
 		{guides.y !== null && <i className="mdsc-ed-guide is-h" style={{ top: `${guides.y}%` }} />}
-		{box && layer && slide && !layer.locked && !parentOf(slide, layer)?.locked && <span className="mdsc-ed-handle" data-mdsc-resize={layer.id} style={{ left: `${box.left + box.width}%`, top: `${box.top + box.height}%` }} title={__('Drag to resize', 'merck-digital-scene-slider')} />}
+		{box && layer && slide && !layer.locked && !parentOf(slide, layer)?.locked && <span className="mdsc-ed-handle" data-mdsc-resize={layer.id} style={{ left: `${box.left + box.width}%`, top: `${box.top + box.height}%` }} title={__('Drag to resize', 'merck-del-moro-scene-slider')} />}
 	</div>, area) : null;
 
 	// ---- Panels ----
@@ -579,51 +579,51 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 		});
 	};
 	const groupable = Boolean(slide) && (picked.length ? picked : layerId ? [layerId] : []).some((id) => { const item = slide.layers.find((l) => l.id === id); return item && !item.group && !isGroup(item); });
-	const saveBadge = save.kind === 'saved' ? <span className="mdsc-save is-saved"><Check size={13} aria-hidden="true" /> {__('Saved', 'merck-digital-scene-slider')}</span>
-		: save.kind === 'saving' ? <span className="mdsc-save"><Loader2 size={13} className="mdsc-spin" aria-hidden="true" /> {__('Saving…', 'merck-digital-scene-slider')}</span>
-		: save.kind === 'dirty' ? <span className="mdsc-save is-dirty">{__('Unsaved changes', 'merck-digital-scene-slider')}</span>
-		: <button type="button" className="mdsc-save is-error" title={save.message} onClick={() => void saveNow()}><CircleAlert size={13} aria-hidden="true" /> {__('Not saved, retry', 'merck-digital-scene-slider')}</button>;
+	const saveBadge = save.kind === 'saved' ? <span className="mdsc-save is-saved"><Check size={13} aria-hidden="true" /> {__('Saved', 'merck-del-moro-scene-slider')}</span>
+		: save.kind === 'saving' ? <span className="mdsc-save"><Loader2 size={13} className="mdsc-spin" aria-hidden="true" /> {__('Saving…', 'merck-del-moro-scene-slider')}</span>
+		: save.kind === 'dirty' ? <span className="mdsc-save is-dirty">{__('Unsaved changes', 'merck-del-moro-scene-slider')}</span>
+		: <button type="button" className="mdsc-save is-error" title={save.message} onClick={() => void saveNow()}><CircleAlert size={13} aria-hidden="true" /> {__('Not saved, retry', 'merck-del-moro-scene-slider')}</button>;
 
 	if (!slide) return null;
 
 	return <div className="mdsc-admin mdsc-ed">
 		<header className="mdsc-ed-top">
 			<div className="mdsc-ed-top-left">
-				<button type="button" className="mdsc-icon-btn is-bordered" onClick={() => void exit()} title={__('Back to sliders', 'merck-digital-scene-slider')} aria-label={__('Back to sliders', 'merck-digital-scene-slider')}><ArrowLeft size={16} /></button>
+				<button type="button" className="mdsc-icon-btn is-bordered" onClick={() => void exit()} title={__('Back to sliders', 'merck-del-moro-scene-slider')} aria-label={__('Back to sliders', 'merck-del-moro-scene-slider')}><ArrowLeft size={16} /></button>
 				<span className="mdsc-logo is-sm" aria-hidden="true" />
-				<input className="mdsc-input mdsc-ed-name" defaultValue={name} maxLength={120} aria-label={__('Slider name', 'merck-digital-scene-slider')} onBlur={(event) => void rename(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') (event.target as HTMLInputElement).blur(); }} />
-				<span className={`mdsc-status${status === 'published' ? ' is-live' : ''}`}><span aria-hidden="true" />{status === 'published' ? __('Published', 'merck-digital-scene-slider') : __('Draft', 'merck-digital-scene-slider')}</span>
+				<input className="mdsc-input mdsc-ed-name" defaultValue={name} maxLength={120} aria-label={__('Slider name', 'merck-del-moro-scene-slider')} onBlur={(event) => void rename(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') (event.target as HTMLInputElement).blur(); }} />
+				<span className={`mdsc-status${status === 'published' ? ' is-live' : ''}`}><span aria-hidden="true" />{status === 'published' ? __('Published', 'merck-del-moro-scene-slider') : __('Draft', 'merck-del-moro-scene-slider')}</span>
 				{saveBadge}
 			</div>
 			<div className="mdsc-ed-top-center">
 				<span className="mdsc-ed-cluster">
-					<button type="button" className="mdsc-icon-btn" onClick={undo} disabled={!history.canUndo} title={__('Undo (Ctrl+Z)', 'merck-digital-scene-slider')} aria-label={__('Undo', 'merck-digital-scene-slider')}><Undo2 size={16} /></button>
-					<button type="button" className="mdsc-icon-btn" onClick={redo} disabled={!history.canRedo} title={__('Redo (Ctrl+Shift+Z)', 'merck-digital-scene-slider')} aria-label={__('Redo', 'merck-digital-scene-slider')}><Redo2 size={16} /></button>
+					<button type="button" className="mdsc-icon-btn" onClick={undo} disabled={!history.canUndo} title={__('Undo (Ctrl+Z)', 'merck-del-moro-scene-slider')} aria-label={__('Undo', 'merck-del-moro-scene-slider')}><Undo2 size={16} /></button>
+					<button type="button" className="mdsc-icon-btn" onClick={redo} disabled={!history.canRedo} title={__('Redo (Ctrl+Shift+Z)', 'merck-del-moro-scene-slider')} aria-label={__('Redo', 'merck-del-moro-scene-slider')}><Redo2 size={16} /></button>
 				</span>
-				<span className="mdsc-ed-cluster" role="group" aria-label={__('Screen size', 'merck-digital-scene-slider')}>
+				<span className="mdsc-ed-cluster" role="group" aria-label={__('Screen size', 'merck-del-moro-scene-slider')}>
 					{devices.map(({ id, label, icon: Icon, width }) => <button key={id} type="button" className={`mdsc-icon-btn${screenId === id ? ' is-on' : ''}`} onClick={() => setScreenId(id)} title={`${label} (${width}px)`} aria-label={label} aria-pressed={screenId === id}><Icon size={16} /></button>)}
 					{screen.height !== undefined && <>
 						<span className="mdsc-ed-sep" />
-						<button type="button" className={`mdsc-icon-btn${!landscape ? ' is-on' : ''}`} onClick={() => setLandscape(false)} title={sprintf(__('Portrait (%1$d × %2$dpx)', 'merck-digital-scene-slider'), screen.width, screen.height)} aria-label={__('Portrait', 'merck-digital-scene-slider')} aria-pressed={!landscape}><RectangleVertical size={15} /></button>
-						<button type="button" className={`mdsc-icon-btn${landscape ? ' is-on' : ''}`} onClick={() => setLandscape(true)} title={sprintf(__('Landscape (%1$d × %2$dpx)', 'merck-digital-scene-slider'), screen.height, screen.width)} aria-label={__('Landscape', 'merck-digital-scene-slider')} aria-pressed={landscape}><RectangleHorizontal size={15} /></button>
+						<button type="button" className={`mdsc-icon-btn${!landscape ? ' is-on' : ''}`} onClick={() => setLandscape(false)} title={sprintf(__('Portrait (%1$d × %2$dpx)', 'merck-del-moro-scene-slider'), screen.width, screen.height)} aria-label={__('Portrait', 'merck-del-moro-scene-slider')} aria-pressed={!landscape}><RectangleVertical size={15} /></button>
+						<button type="button" className={`mdsc-icon-btn${landscape ? ' is-on' : ''}`} onClick={() => setLandscape(true)} title={sprintf(__('Landscape (%1$d × %2$dpx)', 'merck-del-moro-scene-slider'), screen.height, screen.width)} aria-label={__('Landscape', 'merck-del-moro-scene-slider')} aria-pressed={landscape}><RectangleHorizontal size={15} /></button>
 					</>}
 				</span>
-				<span className="mdsc-ed-zoom" title={sprintf(__('%dpx wide', 'merck-digital-scene-slider'), deviceWidth)}>{deviceWidth}px · {Math.round(zoom * 100)}%</span>
-				{device !== screenId && <span className="mdsc-ed-uses" title={sprintf(__('At %1$dpx the slider uses its %2$s values, so your changes here are saved for %2$s.', 'merck-digital-scene-slider'), deviceWidth, sizeName[device])}>{sprintf(__('Uses %s values', 'merck-digital-scene-slider'), sizeName[device])}</span>}
-				<label className="mdsc-ed-gridpick" title={__('Snap to grid', 'merck-digital-scene-slider')}><Grid3x3 size={15} aria-hidden="true" /><select className="mdsc-input" value={grid} onChange={(event) => setGrid(Number(event.target.value))} aria-label={__('Snap to grid', 'merck-digital-scene-slider')}>{GRID_STEPS.map((step) => <option key={step} value={step}>{step ? `${step}%` : __('Off', 'merck-digital-scene-slider')}</option>)}</select></label>
+				<span className="mdsc-ed-zoom" title={sprintf(__('%dpx wide', 'merck-del-moro-scene-slider'), deviceWidth)}>{deviceWidth}px · {Math.round(zoom * 100)}%</span>
+				{device !== screenId && <span className="mdsc-ed-uses" title={sprintf(__('At %1$dpx the slider uses its %2$s values, so your changes here are saved for %2$s.', 'merck-del-moro-scene-slider'), deviceWidth, sizeName[device])}>{sprintf(__('Uses %s values', 'merck-del-moro-scene-slider'), sizeName[device])}</span>}
+				<label className="mdsc-ed-gridpick" title={__('Snap to grid', 'merck-del-moro-scene-slider')}><Grid3x3 size={15} aria-hidden="true" /><select className="mdsc-input" value={grid} onChange={(event) => setGrid(Number(event.target.value))} aria-label={__('Snap to grid', 'merck-del-moro-scene-slider')}>{GRID_STEPS.map((step) => <option key={step} value={step}>{step ? `${step}%` : __('Off', 'merck-del-moro-scene-slider')}</option>)}</select></label>
 			</div>
 			<div className="mdsc-ed-top-right">
-				<button type="button" className={`mdsc-btn is-ghost mdsc-ed-shortcode${copied ? ' is-done' : ''}`} onClick={copyShortcode} title={__('Copy the shortcode', 'merck-digital-scene-slider')}>{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}<code>{initial.shortcode}</code></button>
-				<button type="button" className={`mdsc-btn${preview ? ' is-on' : ''}`} onClick={() => { setPreview(!preview); setPlaying(false); }} title={__('Try it as visitors will: autoplay, arrows, swipe', 'merck-digital-scene-slider')}><Eye size={14} aria-hidden="true" /> {preview ? __('Back to editing', 'merck-digital-scene-slider') : __('Preview', 'merck-digital-scene-slider')}</button>
-				{status === 'published' && <button type="button" className="mdsc-btn" onClick={() => void unpublish()}>{__('Unpublish', 'merck-digital-scene-slider')}</button>}
-				<button type="button" className="mdsc-btn is-primary" disabled={publishing || save.kind === 'saving'} onClick={() => void publish()}>{publishing ? <Loader2 size={14} className="mdsc-spin" aria-hidden="true" /> : null}{publishing ? __('Publishing…', 'merck-digital-scene-slider') : status === 'published' ? __('Update', 'merck-digital-scene-slider') : __('Publish', 'merck-digital-scene-slider')}</button>
+				<button type="button" className={`mdsc-btn is-ghost mdsc-ed-shortcode${copied ? ' is-done' : ''}`} onClick={copyShortcode} title={__('Copy the shortcode', 'merck-del-moro-scene-slider')}>{copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}<code>{initial.shortcode}</code></button>
+				<button type="button" className={`mdsc-btn${preview ? ' is-on' : ''}`} onClick={() => { setPreview(!preview); setPlaying(false); }} title={__('Try it as visitors will: autoplay, arrows, swipe', 'merck-del-moro-scene-slider')}><Eye size={14} aria-hidden="true" /> {preview ? __('Back to editing', 'merck-del-moro-scene-slider') : __('Preview', 'merck-del-moro-scene-slider')}</button>
+				{status === 'published' && <button type="button" className="mdsc-btn" onClick={() => void unpublish()}>{__('Unpublish', 'merck-del-moro-scene-slider')}</button>}
+				<button type="button" className="mdsc-btn is-primary" disabled={publishing || save.kind === 'saving'} onClick={() => void publish()}>{publishing ? <Loader2 size={14} className="mdsc-spin" aria-hidden="true" /> : null}{publishing ? __('Publishing…', 'merck-del-moro-scene-slider') : status === 'published' ? __('Update', 'merck-del-moro-scene-slider') : __('Publish', 'merck-del-moro-scene-slider')}</button>
 			</div>
 		</header>
 
 		<div className="mdsc-ed-body">
 			<aside className="mdsc-ed-left">
 				<section className="mdsc-ed-slides">
-					<div className="mdsc-ed-section-head"><strong>{__('Slides', 'merck-digital-scene-slider')}</strong><small>{doc.slides.length}/{LIMITS.slides}</small><button type="button" className="mdsc-icon-btn" onClick={addSlide} title={__('Add a slide', 'merck-digital-scene-slider')} aria-label={__('Add a slide', 'merck-digital-scene-slider')}><Plus size={15} /></button></div>
+					<div className="mdsc-ed-section-head"><strong>{__('Slides', 'merck-del-moro-scene-slider')}</strong><small>{doc.slides.length}/{LIMITS.slides}</small><button type="button" className="mdsc-icon-btn" onClick={addSlide} title={__('Add a slide', 'merck-del-moro-scene-slider')} aria-label={__('Add a slide', 'merck-del-moro-scene-slider')}><Plus size={15} /></button></div>
 					<ol>
 						{doc.slides.map((item, i) => <li key={item.id} draggable
 							onDragStart={(event: DragEvent) => { dragFrom.current = i; event.dataTransfer.effectAllowed = 'move'; }}
@@ -634,21 +634,21 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 							className={`mdsc-ed-slide${item.id === slide.id ? ' is-selected' : ''}${item.hidden ? ' is-hidden' : ''}${dropSlide === i ? ' is-drop' : ''}`}>
 							<button type="button" className="mdsc-ed-slide-pick" onClick={() => { setSlideId(item.id); setLayerId(null); setTab('slide'); }}>
 								<span className="mdsc-ed-thumb" style={slideThumb(item)}>{i + 1}</span>
-								<span className="mdsc-ed-slide-name"><span title={item.label || sprintf(__('Slide %d', 'merck-digital-scene-slider'), i + 1)}>{item.label || sprintf(__('Slide %d', 'merck-digital-scene-slider'), i + 1)}</span><small>{sprintf(_n('%d layer', '%d layers', item.layers.length, 'merck-digital-scene-slider'), item.layers.length)}{item.hidden ? ` · ${__('hidden', 'merck-digital-scene-slider')}` : ''}</small></span>
+								<span className="mdsc-ed-slide-name"><span title={item.label || sprintf(__('Slide %d', 'merck-del-moro-scene-slider'), i + 1)}>{item.label || sprintf(__('Slide %d', 'merck-del-moro-scene-slider'), i + 1)}</span><small>{sprintf(_n('%d layer', '%d layers', item.layers.length, 'merck-del-moro-scene-slider'), item.layers.length)}{item.hidden ? ` · ${__('hidden', 'merck-del-moro-scene-slider')}` : ''}</small></span>
 							</button>
 							<span className="mdsc-ed-row-actions">
-								<button type="button" className="mdsc-icon-btn" title={item.hidden ? __('Show to visitors', 'merck-digital-scene-slider') : __('Hide from visitors', 'merck-digital-scene-slider')} aria-label={item.hidden ? __('Show to visitors', 'merck-digital-scene-slider') : __('Hide from visitors', 'merck-digital-scene-slider')} onClick={() => change((current) => mapSlide(current, item.id, (s) => setIn(s, ['hidden'], item.hidden ? undefined : true)))}>{item.hidden ? <EyeOff size={13} /> : <Eye size={13} />}</button>
-								<button type="button" className="mdsc-icon-btn" title={__('Duplicate', 'merck-digital-scene-slider')} aria-label={__('Duplicate', 'merck-digital-scene-slider')} onClick={() => duplicateSlide(item.id)}><Copy size={13} /></button>
-								<button type="button" className="mdsc-icon-btn is-danger" title={__('Delete', 'merck-digital-scene-slider')} aria-label={__('Delete', 'merck-digital-scene-slider')} onClick={() => void deleteSlide(item.id)}><Trash2 size={13} /></button>
+								<button type="button" className="mdsc-icon-btn" title={item.hidden ? __('Show to visitors', 'merck-del-moro-scene-slider') : __('Hide from visitors', 'merck-del-moro-scene-slider')} aria-label={item.hidden ? __('Show to visitors', 'merck-del-moro-scene-slider') : __('Hide from visitors', 'merck-del-moro-scene-slider')} onClick={() => change((current) => mapSlide(current, item.id, (s) => setIn(s, ['hidden'], item.hidden ? undefined : true)))}>{item.hidden ? <EyeOff size={13} /> : <Eye size={13} />}</button>
+								<button type="button" className="mdsc-icon-btn" title={__('Duplicate', 'merck-del-moro-scene-slider')} aria-label={__('Duplicate', 'merck-del-moro-scene-slider')} onClick={() => duplicateSlide(item.id)}><Copy size={13} /></button>
+								<button type="button" className="mdsc-icon-btn is-danger" title={__('Delete', 'merck-del-moro-scene-slider')} aria-label={__('Delete', 'merck-del-moro-scene-slider')} onClick={() => void deleteSlide(item.id)}><Trash2 size={13} /></button>
 							</span>
 						</li>)}
 					</ol>
 				</section>
 				<section className="mdsc-ed-layers">
-					<div className="mdsc-ed-section-head"><strong>{__('Layers', 'merck-digital-scene-slider')}</strong><small>{__('front first', 'merck-digital-scene-slider')}</small>
-						{groupable && <button type="button" className="mdsc-btn is-sm mdsc-ed-group-btn" onClick={groupSelection} title={__('Put the picked layers in a group (Ctrl+G). Ctrl-click layers to pick several.', 'merck-digital-scene-slider')}><GroupIcon size={13} aria-hidden="true" /> {__('Group', 'merck-digital-scene-slider')}{picked.length > 1 ? ` ${picked.length}` : ''}</button>}
+					<div className="mdsc-ed-section-head"><strong>{__('Layers', 'merck-del-moro-scene-slider')}</strong><small>{__('front first', 'merck-del-moro-scene-slider')}</small>
+						{groupable && <button type="button" className="mdsc-btn is-sm mdsc-ed-group-btn" onClick={groupSelection} title={__('Put the picked layers in a group (Ctrl+G). Ctrl-click layers to pick several.', 'merck-del-moro-scene-slider')}><GroupIcon size={13} aria-hidden="true" /> {__('Group', 'merck-del-moro-scene-slider')}{picked.length > 1 ? ` ${picked.length}` : ''}</button>}
 					</div>
-					<label className="mdsc-search is-sm"><Search size={13} aria-hidden="true" /><input type="search" value={layerQuery} onChange={(event) => setLayerQuery(event.target.value)} placeholder={__('Find a layer', 'merck-digital-scene-slider')} aria-label={__('Find a layer', 'merck-digital-scene-slider')} /></label>
+					<label className="mdsc-search is-sm"><Search size={13} aria-hidden="true" /><input type="search" value={layerQuery} onChange={(event) => setLayerQuery(event.target.value)} placeholder={__('Find a layer', 'merck-del-moro-scene-slider')} aria-label={__('Find a layer', 'merck-del-moro-scene-slider')} /></label>
 					<ul>
 						{layerRows.map(({ item, child, count }) => {
 							const Icon = LAYER_ICON[item.type] ?? Square;
@@ -659,60 +659,60 @@ function Workspace({ sliderId, initial, onExit }: { sliderId: number; initial: L
 								onDragOver={(event) => event.preventDefault()}
 								onDrop={(event) => { event.preventDefault(); dropOn(item); }}
 								className={`mdsc-ed-layer-row${item.id === layerId ? ' is-selected' : ''}${picked.includes(item.id) ? ' is-picked' : ''}${visible ? '' : ' is-faded'}${child ? ' is-child' : ''}${isGroup(item) ? ' is-group' : ''}`}>
-								{isGroup(item) && <button type="button" className="mdsc-ed-twist" onClick={() => setCollapsed(open ? [...collapsed, item.id] : collapsed.filter((id) => id !== item.id))} aria-expanded={open} title={open ? __('Fold the group', 'merck-digital-scene-slider') : __('Unfold the group', 'merck-digital-scene-slider')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
+								{isGroup(item) && <button type="button" className="mdsc-ed-twist" onClick={() => setCollapsed(open ? [...collapsed, item.id] : collapsed.filter((id) => id !== item.id))} aria-expanded={open} title={open ? __('Fold the group', 'merck-del-moro-scene-slider') : __('Unfold the group', 'merck-del-moro-scene-slider')}>{open ? <ChevronDown size={13} /> : <ChevronRight size={13} />}</button>}
 								<button type="button" className="mdsc-ed-layer-pick" onClick={(event) => { if (event.ctrlKey || event.metaKey || event.shiftKey) pickLayer(item.id); else selectLayer(item.id); }}>
 									<Icon size={13} aria-hidden="true" /><span>{layerName(item)}</span>{isGroup(item) && <small className="mdsc-ed-count">{count}</small>}
 								</button>
 								<span className="mdsc-ed-row-actions">
-									<button type="button" className="mdsc-icon-btn" title={__('Bring forward', 'merck-digital-scene-slider')} aria-label={__('Bring forward', 'merck-digital-scene-slider')} disabled={!canMove(slide, item.id, 1)} onClick={() => moveLayer(item.id, 1)}><ChevronUp size={13} /></button>
-									<button type="button" className="mdsc-icon-btn" title={__('Send backward', 'merck-digital-scene-slider')} aria-label={__('Send backward', 'merck-digital-scene-slider')} disabled={!canMove(slide, item.id, -1)} onClick={() => moveLayer(item.id, -1)}><ChevronDown size={13} /></button>
-									<button type="button" className="mdsc-icon-btn" title={visible ? sprintf(__('Hide on %s', 'merck-digital-scene-slider'), sizeName[device]) : sprintf(__('Show on %s', 'merck-digital-scene-slider'), sizeName[device])} aria-label={visible ? sprintf(__('Hide on %s', 'merck-digital-scene-slider'), sizeName[device]) : sprintf(__('Show on %s', 'merck-digital-scene-slider'), sizeName[device])} onClick={() => { const current = item.visibility ?? { desktop: true, laptop: true, tablet: true, mobile: true }; const next = { ...current, [device]: !visible }; setLayerPath(item.id, ['visibility'], Object.values(next).every(Boolean) ? undefined : next); }}>{visible ? <Eye size={13} /> : <EyeOff size={13} />}</button>
-									<button type="button" className="mdsc-icon-btn" title={item.locked ? __('Unlock', 'merck-digital-scene-slider') : __('Lock', 'merck-digital-scene-slider')} aria-label={item.locked ? __('Unlock', 'merck-digital-scene-slider') : __('Lock', 'merck-digital-scene-slider')} onClick={() => setLayerPath(item.id, ['locked'], item.locked ? undefined : true)}>{item.locked ? <Lock size={13} /> : <Unlock size={13} />}</button>
+									<button type="button" className="mdsc-icon-btn" title={__('Bring forward', 'merck-del-moro-scene-slider')} aria-label={__('Bring forward', 'merck-del-moro-scene-slider')} disabled={!canMove(slide, item.id, 1)} onClick={() => moveLayer(item.id, 1)}><ChevronUp size={13} /></button>
+									<button type="button" className="mdsc-icon-btn" title={__('Send backward', 'merck-del-moro-scene-slider')} aria-label={__('Send backward', 'merck-del-moro-scene-slider')} disabled={!canMove(slide, item.id, -1)} onClick={() => moveLayer(item.id, -1)}><ChevronDown size={13} /></button>
+									<button type="button" className="mdsc-icon-btn" title={visible ? sprintf(__('Hide on %s', 'merck-del-moro-scene-slider'), sizeName[device]) : sprintf(__('Show on %s', 'merck-del-moro-scene-slider'), sizeName[device])} aria-label={visible ? sprintf(__('Hide on %s', 'merck-del-moro-scene-slider'), sizeName[device]) : sprintf(__('Show on %s', 'merck-del-moro-scene-slider'), sizeName[device])} onClick={() => { const current = item.visibility ?? { desktop: true, laptop: true, tablet: true, mobile: true }; const next = { ...current, [device]: !visible }; setLayerPath(item.id, ['visibility'], Object.values(next).every(Boolean) ? undefined : next); }}>{visible ? <Eye size={13} /> : <EyeOff size={13} />}</button>
+									<button type="button" className="mdsc-icon-btn" title={item.locked ? __('Unlock', 'merck-del-moro-scene-slider') : __('Lock', 'merck-del-moro-scene-slider')} aria-label={item.locked ? __('Unlock', 'merck-del-moro-scene-slider') : __('Lock', 'merck-del-moro-scene-slider')} onClick={() => setLayerPath(item.id, ['locked'], item.locked ? undefined : true)}>{item.locked ? <Lock size={13} /> : <Unlock size={13} />}</button>
 									{isGroup(item)
-										? <button type="button" className="mdsc-icon-btn" title={__('Ungroup (Ctrl+Shift+G)', 'merck-digital-scene-slider')} aria-label={__('Ungroup', 'merck-digital-scene-slider')} onClick={() => ungroup(item.id)}><Ungroup size={13} /></button>
-										: <button type="button" className="mdsc-icon-btn" title={__('Duplicate (Ctrl+D)', 'merck-digital-scene-slider')} aria-label={__('Duplicate', 'merck-digital-scene-slider')} onClick={() => duplicateLayer(item.id)}><Copy size={13} /></button>}
-									<button type="button" className="mdsc-icon-btn is-danger" title={__('Delete', 'merck-digital-scene-slider')} aria-label={__('Delete', 'merck-digital-scene-slider')} onClick={() => void deleteLayer(item.id)}><Trash2 size={13} /></button>
+										? <button type="button" className="mdsc-icon-btn" title={__('Ungroup (Ctrl+Shift+G)', 'merck-del-moro-scene-slider')} aria-label={__('Ungroup', 'merck-del-moro-scene-slider')} onClick={() => ungroup(item.id)}><Ungroup size={13} /></button>
+										: <button type="button" className="mdsc-icon-btn" title={__('Duplicate (Ctrl+D)', 'merck-del-moro-scene-slider')} aria-label={__('Duplicate', 'merck-del-moro-scene-slider')} onClick={() => duplicateLayer(item.id)}><Copy size={13} /></button>}
+									<button type="button" className="mdsc-icon-btn is-danger" title={__('Delete', 'merck-del-moro-scene-slider')} aria-label={__('Delete', 'merck-del-moro-scene-slider')} onClick={() => void deleteLayer(item.id)}><Trash2 size={13} /></button>
 								</span>
 							</li>;
 						})}
-						{!slide.layers.length && <li className="mdsc-ed-empty-row">{__('No layers yet. Add one from the bar above the stage.', 'merck-digital-scene-slider')}</li>}
+						{!slide.layers.length && <li className="mdsc-ed-empty-row">{__('No layers yet. Add one from the bar above the stage.', 'merck-del-moro-scene-slider')}</li>}
 					</ul>
 				</section>
 			</aside>
 
 			<main className="mdsc-ed-main">
 				<div className="mdsc-ed-toolbar">
-					<span className="mdsc-ed-toolbar-label">{__('Add', 'merck-digital-scene-slider')}</span>
+					<span className="mdsc-ed-toolbar-label">{__('Add', 'merck-del-moro-scene-slider')}</span>
 					{layerButtons.map(({ type, label, icon: Icon }) => <button key={type} type="button" className="mdsc-btn is-sm" onClick={() => addLayer(type)} disabled={preview}><Icon size={14} aria-hidden="true" /> {label}</button>)}
 					<span className="mdsc-ed-sep" />
-					<button type="button" className={`mdsc-btn is-sm${playing ? ' is-on' : ''}`} disabled={preview} onClick={() => { setPlaying(true); setReplay((n) => n + 1); }} title={__("Play this slide's animations (Space)", 'merck-digital-scene-slider')}><Play size={14} aria-hidden="true" /> {__('Play', 'merck-digital-scene-slider')}</button>
-					{playing && <button type="button" className="mdsc-btn is-sm" onClick={() => setPlaying(false)}><RotateCcw size={14} aria-hidden="true" /> {__('Still', 'merck-digital-scene-slider')}</button>}
+					<button type="button" className={`mdsc-btn is-sm${playing ? ' is-on' : ''}`} disabled={preview} onClick={() => { setPlaying(true); setReplay((n) => n + 1); }} title={__("Play this slide's animations (Space)", 'merck-del-moro-scene-slider')}><Play size={14} aria-hidden="true" /> {__('Play', 'merck-del-moro-scene-slider')}</button>
+					{playing && <button type="button" className="mdsc-btn is-sm" onClick={() => setPlaying(false)}><RotateCcw size={14} aria-hidden="true" /> {__('Still', 'merck-del-moro-scene-slider')}</button>}
 					<span className="mdsc-ed-toolbar-end">
-						<button type="button" className={`mdsc-icon-btn${showKeys ? ' is-on' : ''}`} onClick={() => setShowKeys(!showKeys)} title={__('Keyboard shortcuts', 'merck-digital-scene-slider')} aria-label={__('Keyboard shortcuts', 'merck-digital-scene-slider')} aria-expanded={showKeys}><Keyboard size={15} /></button>
+						<button type="button" className={`mdsc-icon-btn${showKeys ? ' is-on' : ''}`} onClick={() => setShowKeys(!showKeys)} title={__('Keyboard shortcuts', 'merck-del-moro-scene-slider')} aria-label={__('Keyboard shortcuts', 'merck-del-moro-scene-slider')} aria-expanded={showKeys}><Keyboard size={15} /></button>
 					</span>
 				</div>
 				{showKeys && <dl className="mdsc-ed-keys">
 					{([
-						[__('Drag', 'merck-digital-scene-slider'), __('Move a layer; the corner handle resizes it', 'merck-digital-scene-slider')],
-						[__('Arrows', 'merck-digital-scene-slider'), __('Nudge (Shift: more)', 'merck-digital-scene-slider')],
-						['Space', __('Play the slide', 'merck-digital-scene-slider')],
-						['Ctrl+D', __('Duplicate', 'merck-digital-scene-slider')],
-						['Ctrl+G', __('Group the picked layers (Ctrl-click to pick)', 'merck-digital-scene-slider')],
-						['Ctrl+Shift+G', __('Ungroup', 'merck-digital-scene-slider')],
-						[__('Double-click', 'merck-digital-scene-slider'), __('Select a layer inside a group', 'merck-digital-scene-slider')],
-						['Ctrl+Z / Ctrl+Shift+Z', __('Undo / redo', 'merck-digital-scene-slider')],
-						['Ctrl+S', __('Save now', 'merck-digital-scene-slider')],
-						['Del', __('Delete', 'merck-digital-scene-slider')],
-						['Esc', __('Step out of a group, then deselect', 'merck-digital-scene-slider')],
+						[__('Drag', 'merck-del-moro-scene-slider'), __('Move a layer; the corner handle resizes it', 'merck-del-moro-scene-slider')],
+						[__('Arrows', 'merck-del-moro-scene-slider'), __('Nudge (Shift: more)', 'merck-del-moro-scene-slider')],
+						['Space', __('Play the slide', 'merck-del-moro-scene-slider')],
+						['Ctrl+D', __('Duplicate', 'merck-del-moro-scene-slider')],
+						['Ctrl+G', __('Group the picked layers (Ctrl-click to pick)', 'merck-del-moro-scene-slider')],
+						['Ctrl+Shift+G', __('Ungroup', 'merck-del-moro-scene-slider')],
+						[__('Double-click', 'merck-del-moro-scene-slider'), __('Select a layer inside a group', 'merck-del-moro-scene-slider')],
+						['Ctrl+Z / Ctrl+Shift+Z', __('Undo / redo', 'merck-del-moro-scene-slider')],
+						['Ctrl+S', __('Save now', 'merck-del-moro-scene-slider')],
+						['Del', __('Delete', 'merck-del-moro-scene-slider')],
+						['Esc', __('Step out of a group, then deselect', 'merck-del-moro-scene-slider')],
 					] as [string, string][]).map(([key, text]) => <div key={key}><dt><kbd>{key}</kbd></dt><dd>{text}</dd></div>)}
 				</dl>}
 				<div className={`mdsc-ed-canvas${preview ? ' is-preview' : ''}`} ref={frameWrap}>
 					<div className="mdsc-ed-frame-box" style={{ width: deviceWidth * zoom, height: frameHeight * zoom }}>
 						<div className="mdsc-ed-frame" style={{ width: deviceWidth, transform: `scale(${zoom})`, ...(screenHeight && { '--mdsc-ed-fold': `${screenHeight}px` }) } as CSSProperties}
-							data-fold={screenHeight ? sprintf(__('Bottom of a %1$d × %2$d screen', 'merck-digital-scene-slider'), deviceWidth, screenHeight) : undefined}
+							data-fold={screenHeight ? sprintf(__('Bottom of a %1$d × %2$d screen', 'merck-del-moro-scene-slider'), deviceWidth, screenHeight) : undefined}
 							ref={canvas}
 							onPointerDown={onCanvasPointerDown} onPointerMove={onCanvasPointerMove} onPointerUp={onCanvasPointerUp} onPointerCancel={onCanvasPointerUp} onDoubleClick={onCanvasDoubleClick}
-							onClickCapture={(event) => { if (preview && (event.target as HTMLElement).closest('a')) { event.preventDefault(); notify(__('Links are not followed in the preview.', 'merck-digital-scene-slider')); } }}>
+							onClickCapture={(event) => { if (preview && (event.target as HTMLElement).closest('a')) { event.preventDefault(); notify(__('Links are not followed in the preview.', 'merck-del-moro-scene-slider')); } }}>
 							<Stage doc={doc} slideId={slide.id} playing={playing} replay={replay} layerAttrs={layerAttrs} preview={preview} label={name} onArea={setArea} />
 							{overlay}
 						</div>

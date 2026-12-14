@@ -3,7 +3,7 @@
  * The admin: the Scene Slider menu, the builder app (build/admin, a React app on WordPress'
  * own React) and the settings page.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -62,17 +62,17 @@ class MDScene_Admin {
 	public static function menu() {
 		$cap        = MDScene_Plugin::capability();
 		self::$hook = (string) add_menu_page(
-			__( 'Scene Sliders', 'merck-digital-scene-slider' ),
-			__( 'Scene Slider', 'merck-digital-scene-slider' ),
+			__( 'Scene Sliders', 'merck-del-moro-scene-slider' ),
+			__( 'Scene Slider', 'merck-del-moro-scene-slider' ),
 			$cap,
 			self::SLUG,
 			array( __CLASS__, 'render_app' ),
 			self::menu_icon(),
 			58
 		);
-		add_submenu_page( self::SLUG, __( 'All sliders', 'merck-digital-scene-slider' ), __( 'All sliders', 'merck-digital-scene-slider' ), $cap, self::SLUG, array( __CLASS__, 'render_app' ) );
-		add_submenu_page( self::SLUG, __( 'Add new slider', 'merck-digital-scene-slider' ), __( 'Add new', 'merck-digital-scene-slider' ), $cap, 'admin.php?page=' . self::SLUG . '&new=1' );
-		self::$settings_hook = (string) add_submenu_page( self::SLUG, __( 'Scene Slider settings', 'merck-digital-scene-slider' ), __( 'Settings', 'merck-digital-scene-slider' ), 'manage_options', self::SETTINGS_SLUG, array( __CLASS__, 'render_settings' ) );
+		add_submenu_page( self::SLUG, __( 'All sliders', 'merck-del-moro-scene-slider' ), __( 'All sliders', 'merck-del-moro-scene-slider' ), $cap, self::SLUG, array( __CLASS__, 'render_app' ) );
+		add_submenu_page( self::SLUG, __( 'Add new slider', 'merck-del-moro-scene-slider' ), __( 'Add new', 'merck-del-moro-scene-slider' ), $cap, 'admin.php?page=' . self::SLUG . '&new=1' );
+		self::$settings_hook = (string) add_submenu_page( self::SLUG, __( 'Scene Slider settings', 'merck-del-moro-scene-slider' ), __( 'Settings', 'merck-del-moro-scene-slider' ), 'manage_options', self::SETTINGS_SLUG, array( __CLASS__, 'render_settings' ) );
 	}
 
 	/**
@@ -160,7 +160,7 @@ class MDScene_Admin {
 			wp_add_inline_style( MDScene_Renderer::HANDLE, wp_get_global_stylesheet( array( 'variables' ) ) );
 		}
 		wp_enqueue_script( self::HANDLE, $asset['js'], $asset['deps'], $asset['version'], true );
-		wp_set_script_translations( self::HANDLE, 'merck-digital-scene-slider', MDSCENE_DIR . 'languages' );
+		wp_set_script_translations( self::HANDLE, 'merck-del-moro-scene-slider', MDSCENE_DIR . 'languages' );
 
 		$presets = self::theme_presets();
 		wp_localize_script(
@@ -188,11 +188,11 @@ class MDScene_Admin {
 		$asset = MDScene_Renderer::asset( 'admin' );
 		echo '<div class="wrap mdsc-wrap">';
 		if ( ! $asset['exists'] ) {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'Merck Digital - Scene Slider is not built yet. Run "npm install" and "npm run build" in the plugin folder, or install the release package.', 'merck-digital-scene-slider' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Merck Del Moro - Scene Slider is not built yet. Run "npm install" and "npm run build" in the plugin folder, or install the release package.', 'merck-del-moro-scene-slider' ) . '</p></div>';
 		}
-		echo '<h1 class="screen-reader-text">' . esc_html__( 'Scene Sliders', 'merck-digital-scene-slider' ) . '</h1>';
-		echo '<div id="mdscene-app" class="mdsc-admin"><div class="mdsc-boot"><span class="mdsc-boot-spinner" aria-hidden="true"></span>' . esc_html__( 'Loading the slider builder…', 'merck-digital-scene-slider' ) . '</div></div>';
-		echo '<noscript><div class="notice notice-warning"><p>' . esc_html__( 'The slider builder needs JavaScript.', 'merck-digital-scene-slider' ) . '</p></div></noscript>';
+		echo '<h1 class="screen-reader-text">' . esc_html__( 'Scene Sliders', 'merck-del-moro-scene-slider' ) . '</h1>';
+		echo '<div id="mdscene-app" class="mdsc-admin"><div class="mdsc-boot"><span class="mdsc-boot-spinner" aria-hidden="true"></span>' . esc_html__( 'Loading the slider builder…', 'merck-del-moro-scene-slider' ) . '</div></div>';
+		echo '<noscript><div class="notice notice-warning"><p>' . esc_html__( 'The slider builder needs JavaScript.', 'merck-del-moro-scene-slider' ) . '</p></div></noscript>';
 		echo '</div>';
 	}
 
@@ -212,30 +212,30 @@ class MDScene_Admin {
 				),
 			)
 		);
-		add_settings_section( 'mdscene_main', __( 'Loading', 'merck-digital-scene-slider' ), '__return_false', self::SETTINGS_SLUG );
+		add_settings_section( 'mdscene_main', __( 'Loading', 'merck-del-moro-scene-slider' ), '__return_false', self::SETTINGS_SLUG );
 		add_settings_field(
 			'always_enqueue',
-			__( 'Player assets', 'merck-digital-scene-slider' ),
+			__( 'Player assets', 'merck-del-moro-scene-slider' ),
 			array( __CLASS__, 'checkbox_field' ),
 			self::SETTINGS_SLUG,
 			'mdscene_main',
 			array(
 				'key'   => 'always_enqueue',
-				'label' => __( 'Load the player on every page', 'merck-digital-scene-slider' ),
-				'help'  => __( 'Normally the player loads only on pages that show a slider. Turn this on if a theme or plugin loads sliders after the page (pop-ups, tabs loaded with AJAX).', 'merck-digital-scene-slider' ),
+				'label' => __( 'Load the player on every page', 'merck-del-moro-scene-slider' ),
+				'help'  => __( 'Normally the player loads only on pages that show a slider. Turn this on if a theme or plugin loads sliders after the page (pop-ups, tabs loaded with AJAX).', 'merck-del-moro-scene-slider' ),
 			)
 		);
-		add_settings_section( 'mdscene_data', __( 'Data', 'merck-digital-scene-slider' ), '__return_false', self::SETTINGS_SLUG );
+		add_settings_section( 'mdscene_data', __( 'Data', 'merck-del-moro-scene-slider' ), '__return_false', self::SETTINGS_SLUG );
 		add_settings_field(
 			'remove_data',
-			__( 'Uninstall', 'merck-digital-scene-slider' ),
+			__( 'Uninstall', 'merck-del-moro-scene-slider' ),
 			array( __CLASS__, 'checkbox_field' ),
 			self::SETTINGS_SLUG,
 			'mdscene_data',
 			array(
 				'key'   => 'remove_data',
-				'label' => __( 'Remove all sliders and settings when the plugin is deleted', 'merck-digital-scene-slider' ),
-				'help'  => __( 'Off by default, so deleting and reinstalling the plugin keeps your sliders. Deactivating never removes anything.', 'merck-digital-scene-slider' ),
+				'label' => __( 'Remove all sliders and settings when the plugin is deleted', 'merck-del-moro-scene-slider' ),
+				'help'  => __( 'Off by default, so deleting and reinstalling the plugin keeps your sliders. Deactivating never removes anything.', 'merck-del-moro-scene-slider' ),
 			)
 		);
 	}
@@ -284,8 +284,8 @@ class MDScene_Admin {
 			<header class="mdsc-settings-head">
 				<span class="mdsc-settings-logo" aria-hidden="true"></span>
 				<div>
-					<h1><?php esc_html_e( 'Scene Slider settings', 'merck-digital-scene-slider' ); ?></h1>
-					<p><?php esc_html_e( 'How the slider player loads, and what happens to your sliders when the plugin is deleted.', 'merck-digital-scene-slider' ); ?></p>
+					<h1><?php esc_html_e( 'Scene Slider settings', 'merck-del-moro-scene-slider' ); ?></h1>
+					<p><?php esc_html_e( 'How the slider player loads, and what happens to your sliders when the plugin is deleted.', 'merck-del-moro-scene-slider' ); ?></p>
 				</div>
 			</header>
 			<form action="options.php" method="post" class="mdsc-settings-card">
@@ -296,19 +296,19 @@ class MDScene_Admin {
 				?>
 			</form>
 			<section class="mdsc-settings-card mdsc-settings-help">
-				<h2><?php esc_html_e( 'Placing a slider', 'merck-digital-scene-slider' ); ?></h2>
+				<h2><?php esc_html_e( 'Placing a slider', 'merck-del-moro-scene-slider' ); ?></h2>
 				<ul>
-					<li><strong><?php esc_html_e( 'Block editor', 'merck-digital-scene-slider' ); ?>:</strong> <?php esc_html_e( 'add the "Merck Digital - Scene Slider" block and choose the slider.', 'merck-digital-scene-slider' ); ?></li>
-					<li><strong><?php esc_html_e( 'Shortcode', 'merck-digital-scene-slider' ); ?>:</strong> <code>[mdscene id="1"]</code> <?php esc_html_e( '(copy it from the slider list).', 'merck-digital-scene-slider' ); ?></li>
-					<li><strong><?php esc_html_e( 'Elementor', 'merck-digital-scene-slider' ); ?>:</strong> <?php esc_html_e( 'drag the "Merck Digital - Scene Slider" widget onto the page.', 'merck-digital-scene-slider' ); ?></li>
+					<li><strong><?php esc_html_e( 'Block editor', 'merck-del-moro-scene-slider' ); ?>:</strong> <?php esc_html_e( 'add the "Merck Del Moro - Scene Slider" block and choose the slider.', 'merck-del-moro-scene-slider' ); ?></li>
+					<li><strong><?php esc_html_e( 'Shortcode', 'merck-del-moro-scene-slider' ); ?>:</strong> <code>[mdscene id="1"]</code> <?php esc_html_e( '(copy it from the slider list).', 'merck-del-moro-scene-slider' ); ?></li>
+					<li><strong><?php esc_html_e( 'Elementor', 'merck-del-moro-scene-slider' ); ?>:</strong> <?php esc_html_e( 'drag the "Merck Del Moro - Scene Slider" widget onto the page.', 'merck-del-moro-scene-slider' ); ?></li>
 				</ul>
 			</section>
 			<section class="mdsc-settings-card mdsc-settings-donate">
 				<div>
-					<h2><?php esc_html_e( 'Enjoying Merck Digital - Scene Slider?', 'merck-digital-scene-slider' ); ?></h2>
-					<p><?php esc_html_e( 'It is free. A small donation helps keep it updated.', 'merck-digital-scene-slider' ); ?></p>
+					<h2><?php esc_html_e( 'Enjoying Merck Del Moro - Scene Slider?', 'merck-del-moro-scene-slider' ); ?></h2>
+					<p><?php esc_html_e( 'It is free. A small donation helps keep it updated.', 'merck-del-moro-scene-slider' ); ?></p>
 				</div>
-				<a class="button mdsc-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Donate with PayPal', 'merck-digital-scene-slider' ); ?></a>
+				<a class="button mdsc-donate" href="<?php echo esc_url( self::DONATE_URL ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Donate with PayPal', 'merck-del-moro-scene-slider' ); ?></a>
 			</section>
 		</div>
 		<?php
@@ -321,9 +321,9 @@ class MDScene_Admin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		$mine = array( '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Sliders', 'merck-digital-scene-slider' ) . '</a>' );
+		$mine = array( '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SLUG ) ) . '">' . esc_html__( 'Sliders', 'merck-del-moro-scene-slider' ) . '</a>' );
 		if ( current_user_can( 'manage_options' ) ) {
-			$mine[] = '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SETTINGS_SLUG ) ) . '">' . esc_html__( 'Settings', 'merck-digital-scene-slider' ) . '</a>';
+			$mine[] = '<a href="' . esc_url( admin_url( 'admin.php?page=' . self::SETTINGS_SLUG ) ) . '">' . esc_html__( 'Settings', 'merck-del-moro-scene-slider' ) . '</a>';
 		}
 		return array_merge( $mine, $links );
 	}
@@ -337,7 +337,7 @@ class MDScene_Admin {
 	 */
 	public static function row_meta( $meta, $file ) {
 		if ( plugin_basename( MDSCENE_FILE ) === $file ) {
-			$meta[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'merck-digital-scene-slider' ) . '</a>';
+			$meta[] = '<a href="' . esc_url( self::DONATE_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Donate', 'merck-del-moro-scene-slider' ) . '</a>';
 		}
 		return $meta;
 	}

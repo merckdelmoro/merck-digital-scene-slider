@@ -4,7 +4,7 @@
  * shortcode (MDScene_Renderer). The live preview in Elementor's editor is drawn by the
  * player, which picks up widgets as Elementor adds or re-renders them.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Merck Digital - Scene Slider widget.
+ * Merck Del Moro - Scene Slider widget.
  */
 class MDScene_Elementor_Widget extends \Elementor\Widget_Base {
 
@@ -22,7 +22,7 @@ class MDScene_Elementor_Widget extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_name() {
-		return 'merck-digital-scene-slider';
+		return 'merck-del-moro-scene-slider';
 	}
 
 	/**
@@ -31,7 +31,7 @@ class MDScene_Elementor_Widget extends \Elementor\Widget_Base {
 	 * @return string
 	 */
 	public function get_title() {
-		return esc_html__( 'Merck Digital - Scene Slider', 'merck-digital-scene-slider' );
+		return esc_html__( 'Merck Del Moro - Scene Slider', 'merck-del-moro-scene-slider' );
 	}
 
 	/**
@@ -92,23 +92,23 @@ class MDScene_Elementor_Widget extends \Elementor\Widget_Base {
 	 * Controls.
 	 */
 	protected function register_controls() {
-		$options = array( '' => esc_html__( '— Choose a slider —', 'merck-digital-scene-slider' ) );
+		$options = array( '' => esc_html__( '— Choose a slider —', 'merck-del-moro-scene-slider' ) );
 		foreach ( MDScene_Repository::options() as $slider ) {
 			$options[ (string) $slider['id'] ] = 'published' === $slider['status']
 				? $slider['name']
 				/* translators: %s: slider name. */
-				: sprintf( esc_html__( '%s (draft)', 'merck-digital-scene-slider' ), $slider['name'] );
+				: sprintf( esc_html__( '%s (draft)', 'merck-del-moro-scene-slider' ), $slider['name'] );
 		}
 
 		$this->start_controls_section(
 			'section_slider',
-			array( 'label' => esc_html__( 'Slider', 'merck-digital-scene-slider' ) )
+			array( 'label' => esc_html__( 'Slider', 'merck-del-moro-scene-slider' ) )
 		);
 
 		$this->add_control(
 			'slider_id',
 			array(
-				'label'   => esc_html__( 'Slider', 'merck-digital-scene-slider' ),
+				'label'   => esc_html__( 'Slider', 'merck-del-moro-scene-slider' ),
 				'type'    => \Elementor\Controls_Manager::SELECT,
 				'options' => $options,
 				'default' => '',
@@ -121,9 +121,9 @@ class MDScene_Elementor_Widget extends \Elementor\Widget_Base {
 				'type'            => \Elementor\Controls_Manager::RAW_HTML,
 				'raw'             => sprintf(
 					'<div class="mdsc-el-note">%1$s <a href="%2$s" target="_blank" rel="noopener">%3$s</a></div>',
-					esc_html__( 'Design and publish sliders in the Scene Slider builder. Visitors see a slider once it is published.', 'merck-digital-scene-slider' ),
+					esc_html__( 'Design and publish sliders in the Scene Slider builder. Visitors see a slider once it is published.', 'merck-del-moro-scene-slider' ),
 					esc_url( admin_url( 'admin.php?page=mdscene' ) ),
-					esc_html__( 'Open Scene Slider', 'merck-digital-scene-slider' )
+					esc_html__( 'Open Scene Slider', 'merck-del-moro-scene-slider' )
 				),
 				'content_classes' => 'elementor-descriptor',
 			)

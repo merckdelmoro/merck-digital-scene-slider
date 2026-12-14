@@ -3,11 +3,11 @@
 	"apiVersion": 3,
 	"name": "mdscene/slider",
 	"version": "1.1.0",
-	"title": "Merck Digital - Scene Slider",
+	"title": "Merck Del Moro - Scene Slider",
 	"category": "media",
 	"description": "Shows a slider, carousel or hero scene made in Scene Slider › Sliders.",
 	"keywords": [ "slider", "carousel", "hero", "slideshow", "banner" ],
-	"textdomain": "merck-digital-scene-slider",
+	"textdomain": "merck-del-moro-scene-slider",
 	"attributes": {
 		"sliderId": {
 			"type": "number",

@@ -22,7 +22,7 @@ async function call<T>(path: string, method = 'GET', data?: unknown): Promise<T>
 		return await apiFetch<T>({ path: `${BASE}${path}`, method, ...(data !== undefined && { data }) });
 	} catch (raw) {
 		const body = raw as { message?: string; code?: string; data?: ApiError['data'] };
-		const error = new Error(body?.message || __('The request failed.', 'merck-digital-scene-slider')) as ApiError;
+		const error = new Error(body?.message || __('The request failed.', 'merck-del-moro-scene-slider')) as ApiError;
 		error.code = body?.code;
 		error.data = body?.data;
 		error.status = body?.data?.status;
@@ -65,7 +65,7 @@ export function pickMedia(kind: 'image' | 'video' = 'image'): Promise<{ url: str
 		const media = window.wp?.media;
 		if (!media) { resolve(null); return; }
 		let done = false;
-		const frame = media({ title: kind === 'video' ? __('Choose a video', 'merck-digital-scene-slider') : __('Choose an image', 'merck-digital-scene-slider'), library: { type: kind }, multiple: false, button: { text: __('Use this file', 'merck-digital-scene-slider') } });
+		const frame = media({ title: kind === 'video' ? __('Choose a video', 'merck-del-moro-scene-slider') : __('Choose an image', 'merck-del-moro-scene-slider'), library: { type: kind }, multiple: false, button: { text: __('Use this file', 'merck-del-moro-scene-slider') } });
 		frame.on('select', () => { done = true; const file = frame.state().get('selection').first().toJSON(); resolve({ url: file.url, alt: file.alt }); });
 		frame.on('close', () => { window.setTimeout(() => { if (!done) resolve(null); }, 0); });
 		frame.open();

@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name:       Merck Digital - Scene Slider
- * Plugin URI:        https://wordpress.org/plugins/merck-digital-scene-slider/
+ * Plugin Name:       Merck Del Moro - Scene Slider
+ * Plugin URI:        https://wordpress.org/plugins/merck-del-moro-scene-slider/
  * Description:       A visual slider, carousel and hero builder with layers, keyframe animations, Ken Burns backgrounds and per-device layouts. Place sliders with the block, the shortcode or the Elementor widget.
  * Version:           1.1.0
  * Requires at least: 6.6
@@ -10,10 +10,10 @@
  * Author URI:        https://profiles.wordpress.org/merckdelmoro/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       merck-digital-scene-slider
+ * Text Domain:       merck-del-moro-scene-slider
  * Domain Path:       /languages
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

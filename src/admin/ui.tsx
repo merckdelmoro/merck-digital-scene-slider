@@ -70,12 +70,12 @@ function Dialog({ request, onClose }: { request: DialogRequest; onClose: (ok: bo
 			<header className="mdsc-modal-head">
 				<span className={`mdsc-modal-icon${request.danger ? ' is-danger' : ''}`} aria-hidden="true">{request.danger ? <AlertTriangle size={18} /> : <Info size={18} />}</span>
 				<h2 id="mdsc-modal-title">{request.title}</h2>
-				<button type="button" className="mdsc-icon-btn" onClick={() => onClose(false)} aria-label={__('Close', 'merck-digital-scene-slider')}><X size={16} /></button>
+				<button type="button" className="mdsc-icon-btn" onClick={() => onClose(false)} aria-label={__('Close', 'merck-del-moro-scene-slider')}><X size={16} /></button>
 			</header>
 			{request.message && <div className="mdsc-modal-body">{request.message}</div>}
 			<footer className="mdsc-modal-foot">
-				<button type="button" className="mdsc-btn" onClick={() => onClose(false)}>{request.cancelLabel ?? __('Cancel', 'merck-digital-scene-slider')}</button>
-				<button type="button" ref={confirmRef} className={`mdsc-btn ${request.danger ? 'is-danger' : 'is-primary'}`} onClick={() => onClose(true)}>{request.confirmLabel ?? __('Confirm', 'merck-digital-scene-slider')}</button>
+				<button type="button" className="mdsc-btn" onClick={() => onClose(false)}>{request.cancelLabel ?? __('Cancel', 'merck-del-moro-scene-slider')}</button>
+				<button type="button" ref={confirmRef} className={`mdsc-btn ${request.danger ? 'is-danger' : 'is-primary'}`} onClick={() => onClose(true)}>{request.confirmLabel ?? __('Confirm', 'merck-del-moro-scene-slider')}</button>
 			</footer>
 		</div>
 	</div>;

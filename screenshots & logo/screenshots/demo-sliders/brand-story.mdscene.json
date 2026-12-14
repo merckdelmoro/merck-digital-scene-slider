@@ -1,5 +1,5 @@
 {
-  "format": "merck-digital-scene-slider",
+  "format": "merck-del-moro-scene-slider",
   "version": 1,
   "name": "Brand story",
   "document": {
@@ -47,7 +47,7 @@
         "hidden": false,
         "background": {
           "kind": "image",
-          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/dusk.svg",
+          "image": "/wp-content/plugins/merck-del-moro-scene-slider/assets/images/dusk.svg",
           "fit": "cover",
           "position": "center",
           "kenBurns": "none",
@@ -424,7 +424,7 @@
         "hidden": false,
         "background": {
           "kind": "image",
-          "image": "/wp-content/plugins/merck-digital-scene-slider/assets/images/aurora.svg",
+          "image": "/wp-content/plugins/merck-del-moro-scene-slider/assets/images/aurora.svg",
           "fit": "cover",
           "position": "bottom",
           "kenBurns": "none",

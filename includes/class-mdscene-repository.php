@@ -8,7 +8,7 @@
  *
  * phpcs:disable WordPress.DB.DirectDatabaseQuery -- A custom table: there is no WordPress API for it. Reads are cached.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

@@ -1,11 +1,11 @@
 <?php
 /**
- * The "Merck Digital - Scene Slider" block (mdscene/slider): a dynamic block that stores only the
+ * The "Merck Del Moro - Scene Slider" block (mdscene/slider): a dynamic block that stores only the
  * slider's id and prints it with MDScene_Renderer, like the shortcode and the widget.
  *
  * The block's editor script and its block.json live in build/block/ (from src/block/).
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -32,7 +32,7 @@ class MDScene_Block {
 			)
 		);
 		$handle = generate_block_asset_handle( 'mdscene/slider', 'editorScript' );
-		wp_set_script_translations( $handle, 'merck-digital-scene-slider', MDSCENE_DIR . 'languages' );
+		wp_set_script_translations( $handle, 'merck-del-moro-scene-slider', MDSCENE_DIR . 'languages' );
 		wp_localize_script(
 			$handle,
 			'mdsceneBlock',

@@ -13,7 +13,7 @@
  *
  * Keep src/shared/types.ts in step with this file.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -147,7 +147,7 @@ class MDScene_Schema {
 						array(
 							'id'        => 'ly' . strtolower( wp_generate_password( 10, false ) ),
 							'type'      => 'heading',
-							'text'      => __( 'Your *headline* here', 'merck-digital-scene-slider' ),
+							'text'      => __( 'Your *headline* here', 'merck-del-moro-scene-slider' ),
 							'level'     => 2,
 							'position'  => array(
 								'desktop' => array(
@@ -729,7 +729,7 @@ class MDScene_Schema {
 	 * @return string|null An error message, or null.
 	 */
 	public static function has_desktop( $value ) {
-		return isset( $value->desktop ) ? null : __( 'Give the layer a desktop position.', 'merck-digital-scene-slider' );
+		return isset( $value->desktop ) ? null : __( 'Give the layer a desktop position.', 'merck-del-moro-scene-slider' );
 	}
 
 	// ---------------------------------------------------------------------------------------------
@@ -777,112 +777,112 @@ class MDScene_Schema {
 					$value = (int) $value;
 				}
 				if ( ! is_int( $value ) ) {
-					self::issue( $issues, $path, __( 'Expected a whole number.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected a whole number.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				if ( $value < $spec['min'] || $value > $spec['max'] ) {
 					/* translators: 1: minimum, 2: maximum. */
-					self::issue( $issues, $path, sprintf( __( 'Use a number from %1$s to %2$s.', 'merck-digital-scene-slider' ), $spec['min'], $spec['max'] ) );
+					self::issue( $issues, $path, sprintf( __( 'Use a number from %1$s to %2$s.', 'merck-del-moro-scene-slider' ), $spec['min'], $spec['max'] ) );
 					return null;
 				}
 				return $value;
 
 			case 'num':
 				if ( ! ( is_int( $value ) || ( is_float( $value ) && is_finite( $value ) ) ) ) {
-					self::issue( $issues, $path, __( 'Expected a number.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected a number.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				if ( $value < $spec['min'] || $value > $spec['max'] ) {
 					/* translators: 1: minimum, 2: maximum. */
-					self::issue( $issues, $path, sprintf( __( 'Use a number from %1$s to %2$s.', 'merck-digital-scene-slider' ), $spec['min'], $spec['max'] ) );
+					self::issue( $issues, $path, sprintf( __( 'Use a number from %1$s to %2$s.', 'merck-del-moro-scene-slider' ), $spec['min'], $spec['max'] ) );
 					return null;
 				}
 				return $value;
 
 			case 'bool':
 				if ( ! is_bool( $value ) ) {
-					self::issue( $issues, $path, __( 'Expected true or false.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected true or false.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'enum':
 				if ( ! in_array( $value, $spec['values'], true ) ) {
-					self::issue( $issues, $path, __( 'This value is not one of the allowed choices.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'This value is not one of the allowed choices.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'text':
 				if ( ! is_string( $value ) ) {
-					self::issue( $issues, $path, __( 'Expected text.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected text.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				if ( mb_strlen( $value ) > $spec['max'] ) {
 					/* translators: %d: maximum number of characters. */
-					self::issue( $issues, $path, sprintf( __( 'Use at most %d characters.', 'merck-digital-scene-slider' ), $spec['max'] ) );
+					self::issue( $issues, $path, sprintf( __( 'Use at most %d characters.', 'merck-del-moro-scene-slider' ), $spec['max'] ) );
 					return null;
 				}
 				if ( ! self::is_safe_text( $value ) ) {
-					self::issue( $issues, $path, __( 'HTML, scripts and code are not allowed here. Use plain text.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'HTML, scripts and code are not allowed here. Use plain text.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'id':
 				if ( ! is_string( $value ) || ! preg_match( '/^[A-Za-z0-9_-]{4,40}$/', $value ) ) {
-					self::issue( $issues, $path, __( 'Invalid id.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Invalid id.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'color':
 				if ( ! self::is_color( $value ) ) {
-					self::issue( $issues, $path, __( 'Use a hex colour such as #1a1a1a.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Use a hex colour such as #1a1a1a.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'font':
 				if ( ! is_string( $value ) || ! preg_match( '/^(inherit|sans|serif|mono|display|font:[a-z0-9][a-z0-9-]{0,39})$/', $value ) ) {
-					self::issue( $issues, $path, __( 'Choose a font from the list.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Choose a font from the list.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'link':
 				if ( ! self::is_safe_link( $value ) ) {
-					self::issue( $issues, $path, __( 'Use a link starting with /, #, https://, mailto: or tel:.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Use a link starting with /, #, https://, mailto: or tel:.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'media':
 				if ( ! self::is_safe_media( $value ) ) {
-					self::issue( $issues, $path, __( 'Use an image from the media library or an https:// address.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Use an image from the media library or an https:// address.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'video':
 				if ( ! self::is_safe_media( $value ) || ! preg_match( '/\.(mp4|webm)(\?|$)/i', $value ) ) {
-					self::issue( $issues, $path, __( 'Use the address of an .mp4 or .webm file.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Use the address of an .mp4 or .webm file.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				return $value;
 
 			case 'arr':
 				if ( ! is_array( $value ) || ! self::is_list( $value ) ) {
-					self::issue( $issues, $path, __( 'Expected a list.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected a list.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				if ( isset( $spec['min'] ) && count( $value ) < $spec['min'] ) {
-					self::issue( $issues, $path, 'slides' === end( $path ) ? __( 'A slider needs at least one slide.', 'merck-digital-scene-slider' ) : __( 'This list is empty.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, 'slides' === end( $path ) ? __( 'A slider needs at least one slide.', 'merck-del-moro-scene-slider' ) : __( 'This list is empty.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				if ( isset( $spec['max'] ) && count( $value ) > $spec['max'] ) {
 					/* translators: %d: the maximum number of items. */
-					self::issue( $issues, $path, sprintf( __( 'Use at most %d items here.', 'merck-digital-scene-slider' ), $spec['max'] ) );
+					self::issue( $issues, $path, sprintf( __( 'Use at most %d items here.', 'merck-del-moro-scene-slider' ), $spec['max'] ) );
 					return null;
 				}
 				$out = array();
@@ -893,14 +893,14 @@ class MDScene_Schema {
 
 			case 'obj':
 				if ( ! is_array( $value ) || ( array() !== $value && self::is_list( $value ) ) ) {
-					self::issue( $issues, $path, __( 'Expected an object.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'Expected an object.', 'merck-del-moro-scene-slider' ) );
 					return null;
 				}
 				$out = new stdClass();
 				foreach ( $value as $key => $item ) {
 					if ( ! isset( $spec['fields'][ $key ] ) ) {
 						/* translators: %s: a setting name. */
-						self::issue( $issues, array_merge( $path, array( (string) $key ) ), sprintf( __( 'Unknown setting "%s".', 'merck-digital-scene-slider' ), sanitize_key( (string) $key ) ) );
+						self::issue( $issues, array_merge( $path, array( (string) $key ) ), sprintf( __( 'Unknown setting "%s".', 'merck-del-moro-scene-slider' ), sanitize_key( (string) $key ) ) );
 					}
 				}
 				foreach ( $spec['fields'] as $key => $field ) {
@@ -910,7 +910,7 @@ class MDScene_Schema {
 					} elseif ( array_key_exists( 'default', $field ) ) {
 						$out->$key = 'obj' === $field['type'] ? self::check( $field, $field['default'], $here, $issues ) : $field['default'];
 					} elseif ( ! empty( $field['req'] ) ) {
-						self::issue( $issues, $here, __( 'This value is required.', 'merck-digital-scene-slider' ) );
+						self::issue( $issues, $here, __( 'This value is required.', 'merck-del-moro-scene-slider' ) );
 					}
 				}
 				if ( isset( $spec['refine'] ) && is_callable( $spec['refine'] ) ) {
@@ -921,7 +921,7 @@ class MDScene_Schema {
 				}
 				return $out;
 		}
-		self::issue( $issues, $path, __( 'Invalid value.', 'merck-digital-scene-slider' ) );
+		self::issue( $issues, $path, __( 'Invalid value.', 'merck-del-moro-scene-slider' ) );
 		return null;
 	}
 
@@ -936,7 +936,7 @@ class MDScene_Schema {
 			return array(
 				array(
 					'path'    => '',
-					'message' => __( 'The slider is not valid JSON.', 'merck-digital-scene-slider' ),
+					'message' => __( 'The slider is not valid JSON.', 'merck-del-moro-scene-slider' ),
 				),
 			);
 		}
@@ -945,7 +945,7 @@ class MDScene_Schema {
 			return array(
 				array(
 					'path'    => '',
-					'message' => __( 'The slider is not valid JSON.', 'merck-digital-scene-slider' ),
+					'message' => __( 'The slider is not valid JSON.', 'merck-del-moro-scene-slider' ),
 				),
 			);
 		}
@@ -954,7 +954,7 @@ class MDScene_Schema {
 				array(
 					'path'    => '',
 					/* translators: 1: size in KB, 2: limit in KB. */
-					'message' => sprintf( __( 'The slider is too large (%1$d KB; the limit is %2$d KB).', 'merck-digital-scene-slider' ), (int) round( strlen( $json ) / 1024 ), (int) ( self::MAX_BYTES / 1024 ) ),
+					'message' => sprintf( __( 'The slider is too large (%1$d KB; the limit is %2$d KB).', 'merck-del-moro-scene-slider' ), (int) round( strlen( $json ) / 1024 ), (int) ( self::MAX_BYTES / 1024 ) ),
 				),
 			);
 		}
@@ -976,7 +976,7 @@ class MDScene_Schema {
 			return;
 		}
 		if ( $depth > self::MAX_DEPTH ) {
-			self::issue( $issues, $path, __( 'The slider is nested too deeply.', 'merck-digital-scene-slider' ) );
+			self::issue( $issues, $path, __( 'The slider is nested too deeply.', 'merck-del-moro-scene-slider' ) );
 			return;
 		}
 		if ( ! is_array( $value ) ) {
@@ -984,7 +984,7 @@ class MDScene_Schema {
 		}
 		foreach ( $value as $key => $item ) {
 			if ( is_string( $key ) && in_array( strtolower( $key ), array( '__proto__', 'constructor', 'prototype' ), true ) ) {
-				self::issue( $issues, array_merge( $path, array( 'key' ) ), __( 'This key is not allowed.', 'merck-digital-scene-slider' ) );
+				self::issue( $issues, array_merge( $path, array( 'key' ) ), __( 'This key is not allowed.', 'merck-del-moro-scene-slider' ) );
 				continue;
 			}
 			self::walk( $item, $depth + 1, array_merge( $path, array( (string) $key ) ), $issues );
@@ -1003,13 +1003,13 @@ class MDScene_Schema {
 		foreach ( $document->slides as $s => $slide ) {
 			if ( isset( $seen[ $slide->id ] ) ) {
 				/* translators: %s: an id. */
-				self::issue( $issues, array( 'slides', (string) $s, 'id' ), sprintf( __( 'The id "%s" is used twice.', 'merck-digital-scene-slider' ), $slide->id ) );
+				self::issue( $issues, array( 'slides', (string) $s, 'id' ), sprintf( __( 'The id "%s" is used twice.', 'merck-del-moro-scene-slider' ), $slide->id ) );
 			}
 			$seen[ $slide->id ] = true;
 			foreach ( $slide->layers as $l => $layer ) {
 				if ( isset( $seen[ $layer->id ] ) ) {
 					/* translators: %s: an id. */
-					self::issue( $issues, array( 'slides', (string) $s, 'layers', (string) $l, 'id' ), sprintf( __( 'The id "%s" is used twice.', 'merck-digital-scene-slider' ), $layer->id ) );
+					self::issue( $issues, array( 'slides', (string) $s, 'layers', (string) $l, 'id' ), sprintf( __( 'The id "%s" is used twice.', 'merck-del-moro-scene-slider' ), $layer->id ) );
 				}
 				$seen[ $layer->id ] = true;
 			}
@@ -1036,10 +1036,10 @@ class MDScene_Schema {
 				}
 				$path = array( 'slides', (string) $s, 'layers', (string) $l, 'group' );
 				if ( 'group' === $layer->type ) {
-					self::issue( $issues, $path, __( 'A group cannot be inside another group.', 'merck-digital-scene-slider' ) );
+					self::issue( $issues, $path, __( 'A group cannot be inside another group.', 'merck-del-moro-scene-slider' ) );
 				} elseif ( ! isset( $by_id[ $layer->group ] ) || 'group' !== $by_id[ $layer->group ]->type ) {
 					/* translators: %s: a group id. */
-					self::issue( $issues, $path, sprintf( __( 'There is no group "%s" on this slide.', 'merck-digital-scene-slider' ), $layer->group ) );
+					self::issue( $issues, $path, sprintf( __( 'There is no group "%s" on this slide.', 'merck-del-moro-scene-slider' ), $layer->group ) );
 				}
 			}
 		}

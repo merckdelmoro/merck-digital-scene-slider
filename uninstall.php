@@ -6,7 +6,7 @@
  * is on (Scene Slider › Settings), so deleting and reinstalling the plugin keeps them by default.
  * On multisite, each site follows its own setting.
  *
- * @package Merck_Digital_Scene_Slider
+ * @package Merck_Del_Moro_Scene_Slider
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
